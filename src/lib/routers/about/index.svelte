@@ -5,9 +5,9 @@
     qualifications,
     type Achievement,
     type Language,
-  } from '../content'
-  import type { Copy } from '../locale'
-  import { activities, portfolioProjects, technicalStack } from '../portfolio'
+  } from '../../../content'
+  import type { Copy } from '../../../locale'
+  import { activities, portfolioProjects, technicalStack } from '../../../portfolio'
 
   let { t, language }: { t: Copy; language: Language } = $props()
 </script>

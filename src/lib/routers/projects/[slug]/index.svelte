@@ -1,9 +1,13 @@
 <script lang="ts">
-  import type { Copy } from '../locale'
-  import type { Language } from '../content'
-  import type { recentProjects } from '../content'
+  import type { Copy } from '../../../../locale'
+  import type { Language } from '../../../../content'
+  import type { recentProjects } from '../../../../content'
 
-  let { t, language, project }: {
+  let {
+    t,
+    language,
+    project,
+  }: {
     t: Copy
     language: Language
     project: (typeof recentProjects)[number]

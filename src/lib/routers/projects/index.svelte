@@ -1,10 +1,13 @@
 <script lang="ts">
-  import type { Copy } from '../locale'
-  import type { Language } from '../content'
-  import { recentProjects } from '../content'
-  import ProjectCards from './ProjectCards.svelte'
+  import type { Copy } from '../../../locale'
+  import type { Language } from '../../../content'
+  import { recentProjects } from '../../../content'
+  import ProjectCards from '../../../components/ProjectCards.svelte'
 
-  let { t, language }: {
+  let {
+    t,
+    language,
+  }: {
     t: Copy
     language: Language
   } = $props()

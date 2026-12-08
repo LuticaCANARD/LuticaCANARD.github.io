@@ -1,6 +1,6 @@
 <script lang="ts">
-  import type { Copy } from '../locale'
-  import { contacts } from '../content'
+  import type { Copy } from '../../../locale'
+  import { contacts } from '../../../content'
 
   let { t }: {
     t: Copy

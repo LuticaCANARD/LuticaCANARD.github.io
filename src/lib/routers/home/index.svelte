@@ -1,11 +1,16 @@
 <script lang="ts">
-  import type { Copy } from '../locale'
-  import type { Language } from '../content'
-  import { posts, recentProjects } from '../content'
-  import PostList from './PostList.svelte'
-  import ProjectCards from './ProjectCards.svelte'
+  import type { Copy } from '../../../locale'
+  import type { Language } from '../../../content'
+  import { posts, recentProjects } from '../../../content'
+  import PostList from '../../../components/PostList.svelte'
+  import ProjectCards from '../../../components/ProjectCards.svelte'
 
-  let { t, language, base, hasPublishedPosts }: {
+  let {
+    t,
+    language,
+    base,
+    hasPublishedPosts,
+  }: {
     t: Copy
     language: Language
     base: string
@@ -51,11 +56,7 @@
       {t.allProjects} <span aria-hidden="true">↗</span>
     </a>
   </div>
-  <ProjectCards
-    projects={recentProjects.slice(0, 3)}
-    heading="h3"
-    {language}
-  />
+  <ProjectCards projects={recentProjects.slice(0, 3)} heading="h3" {language} />
 </section>
 
 {#if hasPublishedPosts}

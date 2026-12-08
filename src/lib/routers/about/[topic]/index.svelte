@@ -1,9 +1,14 @@
 <script lang="ts">
-  import type { Copy } from '../locale'
-  import type { Language } from '../content'
-  import type { topics } from '../content'
+  import type { Copy } from '../../../../locale'
+  import type { Language } from '../../../../content'
+  import type { topics } from '../../../../content'
 
-  let { t, language, topic, base }: {
+  let {
+    t,
+    language,
+    topic,
+    base,
+  }: {
     t: Copy
     language: Language
     topic: (typeof topics)[number]

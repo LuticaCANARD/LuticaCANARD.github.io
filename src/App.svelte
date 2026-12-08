@@ -10,14 +10,13 @@
   import { copy } from './locale'
   import SiteHeader from './components/layout/SiteHeader.svelte'
   import SiteFooter from './components/layout/SiteFooter.svelte'
-  import HomePage from './components/HomePage.svelte'
-  import ProjectsPage from './components/ProjectsPage.svelte'
-  import ProjectDetail from './components/ProjectDetail.svelte'
-  import WritingPage from './components/WritingPage.svelte'
-  import PostDetail from './components/PostDetail.svelte'
-  import TopicDetail from './components/TopicDetail.svelte'
-  import ContactPage from './components/ContactPage.svelte'
-  import Portfolio from './components/Portfolio.svelte'
+  import NotFound from './lib/routers/error/index.svelte'
+  import HomePage from './lib/routers/home/index.svelte'
+  import ProjectsPage from './lib/routers/projects/index.svelte'
+  import ProjectDetail from './lib/routers/projects/[slug]/index.svelte'
+  import TopicDetail from './lib/routers/about/[topic]/index.svelte'
+  import ContactPage from './lib/routers/contact/index.svelte'
+  import Portfolio from './lib/routers/about/index.svelte'
 
   const base = import.meta.env.BASE_URL
   const hasPublishedPosts = posts.length > 0
@@ -125,10 +124,6 @@
     <ProjectsPage {t} {language} />
   {:else if project}
     <ProjectDetail {t} {language} {project} />
-  {:else if hasPublishedPosts && path === '/writing'}
-    <WritingPage {t} {language} bind:category />
-  {:else if post}
-    <PostDetail {t} {language} {post} {english} url={markdownUrl('Posts', post.slug)} />
   {:else if path === '/about'}
     <Portfolio {t} {language} />
   {:else if topic}
@@ -136,8 +131,7 @@
   {:else if path === '/contact'}
     <ContactPage {t} />
   {:else}
-    <h1 class="page-title">{t.missing}</h1>
-    <a class="back-link" href="#/">{t.home}</a>
+    <NotFound {t} />
   {/if}
 </main>
 
