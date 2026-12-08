@@ -77,4 +77,5 @@ export const technicalStack = [
   { label: ['인프라·데이터', 'Infrastructure and data'], tools: ['AWS', 'Terraform', 'Kubernetes', 'PostgreSQL', 'Redis', 'Azure'] },
   { label: ['언어·프레임워크', 'Languages and frameworks'], tools: ['TypeScript', 'Rust', 'Python', 'C#', 'Unity'] },
   { label: ['배포·관측', 'Delivery and observability'], tools: ['GitHub Actions', 'CodeDeploy', 'Datadog', 'Tailscale'] },
+  { label: ['AI·개발 도구', 'AI and developer tools'], tools: ['Claude Code', 'Codex', 'Antigravity', 'Orca'] },
 ] as const

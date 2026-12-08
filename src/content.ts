@@ -127,8 +127,8 @@ export const experience: readonly Experience[] = [
         detail: ['서비스별 GitHub Actions 설정을 재사용 워크플로로 통합해 배포 정책과 AWS 인증을 중앙 관리하도록 바꿨고, 13개 서비스 중 12개에 적용했습니다.', 'Consolidated GitHub Actions settings into reusable workflows to centralize deployment policy and AWS authentication across 12 of 13 services.'],
       },
       {
-        title: ['사내 업무·AI 에이전트 데이터 KV → PostgreSQL 이전 리허설(359행 차이 0건)', 'Rehearsed KV-to-PostgreSQL migration for shared internal/AI agent data (0 diffs across 359 rows)'],
-        detail: ['할 일·회고·리뷰를 통째로 덮어쓰던 KV 저장 구조를 항목 단위 API와 PostgreSQL 테이블로 전환해 사내 웹 도구와 MCP AI 에이전트가 같은 데이터를 읽고 쓰도록 재설계했습니다. 운영에서 추출한 359행으로 백필을 리허설해 원래 KV 형태로 역복원한 결과와 원본 간 차이 0건을 검증했습니다.', 'Replaced whole-overwrite KV storage for tasks, retrospectives, and reviews with item-level APIs and PostgreSQL tables shared by internal web tools and MCP AI agents. Rehearsed the backfill on 359 rows extracted from production and verified zero differences when reconstructed back to the original KV format.'],
+        title: ['SOC 2 Type I 대응 데이터 KV → PostgreSQL 이전 리허설(359행 차이 0건)', 'SOC 2 Type I KV-to-PostgreSQL migration rehearsal (0 diffs across 359 rows)'],
+        detail: ['SOC 2 Type I 대응의 일환으로, 할 일·회고·리뷰를 통째로 덮어쓰던 KV 저장 구조를 항목 단위 API와 PostgreSQL 테이블로 전환해 사내 웹 도구와 MCP AI 에이전트가 같은 데이터를 읽고 쓰도록 재설계했습니다. 운영에서 추출한 359행으로 백필을 리허설해 원래 KV 형태로 역복원한 결과와 원본 간 차이 0건을 검증했습니다.', 'As part of SOC 2 Type I readiness, replaced whole-overwrite KV storage for tasks, retrospectives, and reviews with item-level APIs and PostgreSQL tables shared by internal web tools and MCP AI agents. Rehearsed the backfill on 359 rows extracted from production and verified zero differences when reconstructed back to the original KV format.'],
       },
       {
         title: ['하위호환 PostgreSQL 마이그레이션 및 ECS 배포 장애 해결', 'Backward-compatible PostgreSQL migration and ECS deployment fix'],
