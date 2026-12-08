@@ -8,8 +8,8 @@
     type Language,
   } from './content'
   import { copy } from './locale'
-  import SiteHeader from './components/SiteHeader.svelte'
-  import SiteFooter from './components/SiteFooter.svelte'
+  import SiteHeader from './components/layout/SiteHeader.svelte'
+  import SiteFooter from './components/layout/SiteFooter.svelte'
   import HomePage from './components/HomePage.svelte'
   import ProjectsPage from './components/ProjectsPage.svelte'
   import ProjectDetail from './components/ProjectDetail.svelte'

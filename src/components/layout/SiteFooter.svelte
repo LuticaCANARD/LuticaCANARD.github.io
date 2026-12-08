@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { contacts } from '../content'
+  import { contacts } from '../../content'
 </script>
 
 <footer class="site-footer">

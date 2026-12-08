@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { Copy } from '../locale'
+  import type { Copy } from '../../locale'
 
   let { t, base, nav, section, path, english, dark, toggleLanguage, toggleTheme }: {
     t: Copy
