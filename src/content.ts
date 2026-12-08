@@ -203,6 +203,17 @@ export const experience: readonly Experience[] = [
     ],
   },
   {
+    organization: '힐버트로보틱스 · Hilbert Robotics',
+    period: ['2024–현재', '2024–present'],
+    role: ['등기감사 · 기술 자문 및 개발 기여', 'Statutory Auditor · Technical Advisor and Contributor'],
+    projects: [
+      {
+        title: ['자체 인프라에서 약 3초 지연의 실시간 영상 스트리밍', 'Built a self-hosted live video pipeline with about three seconds of latency'],
+        detail: ['FFmpeg 기반 영상 스트리밍 파이프라인을 구축하고, 로봇 노드 간 실시간 통신 시스템 개발에 기여했습니다.', 'Built an FFmpeg-based video streaming pipeline and contributed to real-time communication between robot nodes.'],
+      },
+    ],
+  },
+  {
     organization: '나루메이트 · Naru Mate',
     period: ['2026.06–현재', 'Jun 2026–present'],
     role: ['기술 자문', 'Technical Advisor'],
