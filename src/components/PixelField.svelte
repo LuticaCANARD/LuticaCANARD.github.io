@@ -36,124 +36,116 @@
       return fract(p.x * p.y);
     }
 
+    float hexDist(vec2 p) {
+      p = abs(p);
+      float c = dot(p, vec2(0.5, 0.866025404));
+      return max(c, p.x);
+    }
+
+    vec4 hexCoords(vec2 uv) {
+      vec2 r = vec2(1.0, 1.732050808);
+      vec2 h = r * 0.5;
+      vec2 a = mod(uv, r) - h;
+      vec2 b = mod(uv - h, r) - h;
+      vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+      vec2 id = uv - gv;
+      return vec4(gv.x, gv.y, id.x, id.y);
+    }
+
+    vec2 toAxial(vec2 center) {
+      float r = floor(center.y * 1.154700538 + 0.5);
+      float q = floor(center.x - 0.5 * r + 0.5);
+      return vec2(q, r);
+    }
+
     void main() {
       vec2 frag = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y);
 
-      // Fine-grained equilateral triangular lattice
-      float s = 15.0 * u_dpr;
-      vec2 p = frag / s;
+      // Fine-grained pointy-top hexagonal lattice (16px flat-to-flat)
+      float s = 16.0 * u_dpr;
+      vec4 hc = hexCoords(frag / s);
+      vec2 gv = hc.xy;
+      vec2 hexCenter = hc.zw * s;
+      vec2 axial = toAxial(hc.zw);
 
-      // Basis e1 = (1, 0), e2 = (0.5, sqrt(3)/2)
-      float b = p.y * 1.154700538;
-      float a = p.x - 0.5 * b;
-      vec2 i = floor(vec2(a, b));
-      vec2 f = fract(vec2(a, b));
-
-      float isDown = step(1.0, f.x + f.y);
-      vec2 triId = vec2(i.x * 2.0 + isDown, i.y);
-
-      // Exact centroid in pixel coordinates
-      vec2 cAB = i + mix(vec2(0.3333333), vec2(0.6666667), isDown);
-      vec2 triCenter = vec2(cAB.x + 0.5 * cAB.y, cAB.y * 0.866025404) * s;
-
-      vec2 toTri = triCenter - u_pointer;
-      float dist = length(toTri);
-      float radius = 290.0 * u_dpr;
+      vec2 toHex = hexCenter - u_pointer;
+      float dist = length(toHex);
+      float radius = 300.0 * u_dpr;
       float prox = exp(-(dist * dist) / (radius * radius * 0.52));
 
       float speed = length(u_vel);
-      float wavePhase = dist / (18.0 * u_dpr) - u_time * 3.4;
+      float wavePhase = dist / (19.0 * u_dpr) - u_time * 3.3;
       float wave = 0.5 + 0.5 * sin(wavePhase);
 
       // Expanding radial sonar pulse
       float pulseDist = mod(u_time * 145.0 * u_dpr, radius * 1.65);
-      float ring = exp(-pow((dist - pulseDist) / (22.0 * u_dpr), 2.0)) * 0.52;
+      float ring = exp(-pow((dist - pulseDist) / (24.0 * u_dpr), 2.0)) * 0.52;
 
-      float seed = hash21(triId);
-      float tick = floor(u_time * (2.8 + seed * 4.2));
-      float flicker = step(0.86, hash21(triId + vec2(tick * 0.19, tick * 0.37)));
+      float seed = hash21(axial);
+      float tick = floor(u_time * (2.6 + seed * 3.8));
+      float flicker = step(0.86, hash21(axial + vec2(tick * 0.19, tick * 0.37)));
 
-      // Subtle directional micro-displacement of triangle inside its cell
-      vec2 dir = dist > 0.001 ? toTri / dist : vec2(0.0);
-      float dispMag = prox * (0.14 * sin(wavePhase) + min(speed * 0.0022, 0.14));
-      vec2 dispPx = dir * dispMag;
-      float db = dispPx.y * 1.154700538;
-      float da = dispPx.x - 0.5 * db;
-      vec2 fs = f - vec2(da, db);
+      // 6-way hexagonal axial reticle through pointer cell
+      vec4 phc = hexCoords(u_pointer / s);
+      vec2 pAxial = toAxial(phc.zw);
+      float onQ = 1.0 - step(0.5, abs(axial.x - pAxial.x));
+      float onR = 1.0 - step(0.5, abs(axial.y - pAxial.y));
+      float onS = 1.0 - step(0.5, abs((axial.x + axial.y) - (pAxial.x + pAxial.y)));
+      float onAxis = max(onQ, max(onR, onS));
+      float axisFade = exp(-dist / (370.0 * u_dpr)) * onAxis * u_active;
 
-      // Barycentric coordinates of the equilateral triangle
-      vec3 bary = mix(
-        vec3(fs.x, fs.y, 1.0 - fs.x - fs.y),
-        vec3(1.0 - fs.x, 1.0 - fs.y, fs.x + fs.y - 1.0),
-        isDown
+      // Micro-displacement of inner hex tile around pointer
+      vec2 dir = dist > 0.001 ? toHex / dist : vec2(0.0);
+      float dispMag = prox * (0.12 * sin(wavePhase) + min(speed * 0.0022, 0.13));
+      float shiftedD = hexDist(gv - dir * dispMag);
+      float baseD = hexDist(gv);
+
+      // Crisp anti-aliased inner hexagon fill
+      float aa = 1.2 / s;
+      float idleRadius = 0.22 + 0.05 * sin(u_time * 1.05 + seed * 6.2831);
+      float fillRadius = clamp(
+        idleRadius + prox * (0.19 + 0.06 * wave) + ring * 0.08 + axisFade * 0.06,
+        0.14,
+        0.445
       );
-      float edgeDist = min(bary.x, min(bary.y, bary.z));
+      float inHex = 1.0 - smoothstep(fillRadius - aa, fillRadius + aa, shiftedD);
 
-      // Unshifted edge distance for crisp underlying triangular mesh wireframe
-      vec3 baseBary = mix(
-        vec3(f.x, f.y, 1.0 - f.x - f.y),
-        vec3(1.0 - f.x, 1.0 - f.y, f.x + f.y - 1.0),
-        isDown
-      );
-      float baseEdge = min(baseBary.x, min(baseBary.y, baseBary.z));
+      // Crisp honeycomb wireframe border around active zone
+      float edgeDist = 0.5 - baseD;
+      float wire = (1.0 - smoothstep(0.0, aa * 1.35, edgeDist)) * (0.08 + prox * 0.32 + ring * 0.24 + axisFade * 0.18);
 
-      // 3-axis (0 deg, 60 deg, 120 deg) triangular lattice targeting reticle
-      vec2 pp = u_pointer / s;
-      float pb = pp.y * 1.154700538;
-      float pa = pp.x - 0.5 * pb;
-      vec2 pi = floor(vec2(pa, pb));
-      float onA = 1.0 - step(0.5, abs(i.x - pi.x));
-      float onB = 1.0 - step(0.5, abs(i.y - pi.y));
-      float onC = 1.0 - step(0.5, abs((i.x + i.y) - (pi.x + pi.y)));
-      float onTriAxis = max(onA, max(onB, onC));
-      float axisFade = exp(-dist / (360.0 * u_dpr)) * onTriAxis * u_active;
-
-      // Crisp anti-aliased triangle inset (0.333 = tiny dot, 0.03 = almost full facet)
-      float aa = 1.25 / s;
-      float idleScale = 0.24 + 0.10 * sin(u_time * 1.1 + seed * 6.2831);
-      float fillScale = clamp(
-        idleScale + prox * (0.48 + 0.20 * wave) + ring * 0.26 + axisFade * 0.18,
-        0.10,
-        0.92
-      );
-      float margin = mix(0.285, 0.032, fillScale);
-      float inTri = smoothstep(margin - aa, margin + aa, edgeDist);
-
-      // Hairline wireframe mesh around active zone
-      float wire = (1.0 - smoothstep(0.0, aa * 1.15, baseEdge)) * (0.07 + prox * 0.26 + ring * 0.18 + axisFade * 0.14);
-
-      // Subtle up/down facet lighting contrast (crystalline low-poly feel)
-      float facet = mix(0.90, 1.10, isDown);
+      // Subtle optical tile bevel shading
+      float bevel = 0.88 + 0.22 * (1.0 - clamp(shiftedD * 2.0, 0.0, 1.0));
 
       float energy = clamp(
         (0.05
-        + prox * (0.58 + 0.28 * wave)
+        + prox * (0.58 + 0.26 * wave)
         + ring * 0.46
         + axisFade * 0.30
-        + flicker * (0.07 + prox * 0.28)) * facet,
+        + flicker * (0.06 + prox * 0.26)) * bevel,
         0.0,
         1.0
       );
 
-      // Dark mode: deep Prussian obsidian -> electric cyan triangular facets
+      // Dark mode: Prussian obsidian -> luminous cyan honeycomb
       vec3 darkBg = vec3(0.022, 0.036, 0.058);
       vec3 darkDim = vec3(0.062, 0.148, 0.240);
       vec3 darkMid = vec3(0.155, 0.505, 0.825);
       vec3 darkHot = vec3(0.560, 0.860, 1.000);
-      vec3 darkTri = mix(darkDim, darkMid, smoothstep(0.08, 0.58, energy));
-      darkTri = mix(darkTri, darkHot, smoothstep(0.66, 0.98, energy));
-      vec3 darkCol = mix(darkBg, darkTri, inTri * (0.19 + energy * 0.54));
-      darkCol += darkMid * wire * 0.58;
+      vec3 darkHex = mix(darkDim, darkMid, smoothstep(0.08, 0.58, energy));
+      darkHex = mix(darkHex, darkHot, smoothstep(0.66, 0.98, energy));
+      vec3 darkCol = mix(darkBg, darkHex, inHex * (0.19 + energy * 0.54));
+      darkCol += darkMid * wire * 0.62;
 
-      // Light mode: blueprint alabaster -> fine Prussian geometric mesh
+      // Light mode: technical blueprint -> crisp Prussian honeycomb
       vec3 lightBg = vec3(0.955, 0.969, 0.985);
       vec3 lightDim = vec3(0.815, 0.875, 0.935);
       vec3 lightMid = vec3(0.095, 0.395, 0.640);
       vec3 lightHot = vec3(0.000, 0.250, 0.455);
-      vec3 lightTri = mix(lightDim, lightMid, smoothstep(0.12, 0.62, energy));
-      lightTri = mix(lightTri, lightHot, smoothstep(0.68, 0.98, energy));
-      vec3 lightCol = mix(lightBg, lightTri, inTri * (0.11 + energy * 0.30));
-      lightCol = mix(lightCol, lightMid, wire * 0.32);
+      vec3 lightHex = mix(lightDim, lightMid, smoothstep(0.12, 0.62, energy));
+      lightHex = mix(lightHex, lightHot, smoothstep(0.68, 0.98, energy));
+      vec3 lightCol = mix(lightBg, lightHex, inHex * (0.11 + energy * 0.30));
+      lightCol = mix(lightCol, lightMid, wire * 0.34);
 
       vec3 col = mix(lightCol, darkCol, u_dark);
       gl_FragColor = vec4(col, 1.0);
