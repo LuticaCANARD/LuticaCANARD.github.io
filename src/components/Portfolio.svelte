@@ -1,5 +1,11 @@
 <script lang="ts">
-  import { contacts, experience, qualifications, type Achievement, type Language } from '../content'
+  import {
+    contacts,
+    experience,
+    qualifications,
+    type Achievement,
+    type Language,
+  } from '../content'
   import type { Copy } from '../locale'
   import { activities, portfolioProjects, technicalStack } from '../portfolio'
 
@@ -9,7 +15,10 @@
 {#snippet achievementList(achievements: readonly Achievement[])}
   <ul class="experience-projects achievement-list">
     {#each achievements as achievement (achievement.title[0])}
-      <li><strong>{achievement.title[language]}</strong><p>{achievement.detail[language]}</p></li>
+      <li>
+        <strong>{achievement.title[language]}</strong>
+        <p>{achievement.detail[language]}</p>
+      </li>
     {/each}
   </ul>
 {/snippet}
@@ -24,11 +33,22 @@
           <a href="https://github.com/LuticaCANARD">github.com/LuticaCANARD</a>
         </div>
       </div>
-      <button class="button secondary portfolio-print" type="button" onclick={() => window.print()}>{t.printPortfolio}</button>
+      <button
+        class="button secondary portfolio-print"
+        type="button"
+        onclick={() => window.print()}
+      >
+        {t.printPortfolio}
+      </button>
     </div>
     <p class="page-lead">{t.intro}</p>
 
-    <h2 class="portfolio-subheading portfolio-stack-heading" id="portfolio-stack">{t.technicalStack}</h2>
+    <h2
+      class="portfolio-subheading portfolio-stack-heading"
+      id="portfolio-stack"
+    >
+      {t.technicalStack}
+    </h2>
     <dl class="portfolio-stack">
       {#each technicalStack as group (group.label[0])}
         <dt>{group.label[language]}</dt>
@@ -78,7 +98,9 @@
           {#if activity.sources}
             <div class="source-links">
               {#each activity.sources as source (source.url)}
-                <a href={source.url}>{source.title[language]} <span aria-hidden="true">↗</span></a>
+                <a href={source.url}>
+                  {source.title[language]} <span aria-hidden="true">↗</span>
+                </a>
               {/each}
             </div>
           {/if}
@@ -88,7 +110,9 @@
   </section>
 
   <section class="portfolio-page" aria-labelledby="portfolio-projects">
-    <h2 class="portfolio-heading" id="portfolio-projects">{t.portfolioProjects}</h2>
+    <h2 class="portfolio-heading" id="portfolio-projects">
+      {t.portfolioProjects}
+    </h2>
     <ul class="experience-list">
       {#each portfolioProjects as project (project.id)}
         <li>
@@ -123,7 +147,10 @@
         <h2 class="portfolio-subheading">{t.qualifications}</h2>
         <ul class="experience-projects">
           {#each qualifications as qualification (qualification.date)}
-            <li>{qualification.name[language]} · {qualification.issuer} · <time datetime={qualification.date}>{qualification.date}</time></li>
+            <li>
+              {qualification.name[language]} · {qualification.issuer} ·
+              <time datetime={qualification.date}>{qualification.date}</time>
+            </li>
           {/each}
         </ul>
       </div>

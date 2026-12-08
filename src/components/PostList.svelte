@@ -1,7 +1,8 @@
 <script lang="ts">
   import { categories, type Language, type Post } from '../content'
 
-  let { posts, language }: { posts: readonly Post[]; language: Language } = $props()
+  let { posts, language }: { posts: readonly Post[]; language: Language } =
+    $props()
 </script>
 
 <ul class="post-list">

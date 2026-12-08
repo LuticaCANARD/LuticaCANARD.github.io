@@ -18,7 +18,11 @@
           fetch(source, { signal: controller.signal }),
           import('../markdown'),
         ])
-        if (!response.ok || response.headers.get('content-type')?.includes('text/html')) throw new Error('Markdown unavailable')
+        if (
+          !response.ok ||
+          response.headers.get('content-type')?.includes('text/html')
+        )
+          throw new Error('Markdown unavailable')
 
         const text = await response.text()
         if (controller.signal.aborted) return

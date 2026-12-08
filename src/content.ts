@@ -92,9 +92,9 @@ type Experience = {
   role: Translated
   summary?: Translated
 } & (
-  | { projects: readonly Achievement[]; projectGroups?: never }
-  | { projectGroups: readonly AchievementGroup[]; projects?: never }
-)
+    | { projects: readonly Achievement[]; projectGroups?: never }
+    | { projectGroups: readonly AchievementGroup[]; projects?: never }
+  )
 
 export const experience: readonly Experience[] = [
   {
