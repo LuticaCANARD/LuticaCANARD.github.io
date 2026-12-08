@@ -16,14 +16,24 @@
 
 <div class="reading">
   <a class="back-link" href="#/projects">← {t.nav.projects}</a>
-  <h1 class="page-title">{project.title}</h1>
-  <p class="page-lead">{project.description[language]}</p>
-  <ul class="stack">
-    {#each project.stack as item (item)}<li>{item}</li>{/each}
-  </ul>
-  <div class="source-links">
-    <a href={project.repository}>
-      {t.repository} <span aria-hidden="true">↗</span>
-    </a>
-  </div>
+  <article class="detail-card">
+    <p class="label detail-label">{project.type[language]}</p>
+    <h1 class="page-title">{project.title}</h1>
+    <p class="page-lead">{project.description[language]}</p>
+    <ul class="stack">
+      {#each project.stack as item (item)}<li>{item}</li>{/each}
+    </ul>
+    {#if project.highlights.length > 0}
+      <ul class="experience-projects detail-highlights">
+        {#each project.highlights as highlight (highlight.ko)}
+          <li>{highlight[language]}</li>
+        {/each}
+      </ul>
+    {/if}
+    <div class="source-links">
+      <a class="button primary" href={project.repository}>
+        {t.repository} <span class="btn-arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </article>
 </div>

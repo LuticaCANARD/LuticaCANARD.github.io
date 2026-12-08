@@ -5,6 +5,10 @@
   let { t }: {
     t: Copy
   } = $props()
+
+  function previewUrl(link: string) {
+    return link.replace(/^mailto:|^https?:\/\//, '').replace(/\/$/, '')
+  }
 </script>
 
 <div class="reading">
@@ -14,8 +18,11 @@
     {#each contacts as item (item.link)}
       <li>
         <a href={item.link}>
-          {item.desc === 'Email' ? item.link.slice(7) : item.desc}
-          <span aria-hidden="true">↗</span>
+          <span class="contact-meta">
+            <strong>{item.desc}</strong>
+            <span class="contact-url">{previewUrl(item.link)}</span>
+          </span>
+          <span class="arrow" aria-hidden="true">↗</span>
         </a>
       </li>
     {/each}
