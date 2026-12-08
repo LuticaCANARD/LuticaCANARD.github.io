@@ -98,8 +98,8 @@ export const experience: readonly Experience[] = [
     period: ['2025.05–현재', 'May 2025–present'],
     role: ['플랫폼·인프라 엔지니어', 'Platform / Infrastructure Engineer'],
     summary: [
-      '게임 커뮤니티 데이터를 분석하는 B2B SaaS(Diimsum)의 첫 고객 확보와 다수 PoC를 지원하며 제품 백엔드, 데이터 파이프라인, AWS·Azure 플랫폼 엔지니어링을 담당했습니다.',
-      'Supported Diimsum’s first customer and multiple proofs of concept, owning product backend, data pipelines, and AWS/Azure platform engineering for a B2B SaaS analyzing game community data.',
+      '고객용 게임 커뮤니티 분석 SaaS(Diimsum)의 첫 고객 확보·PoC와 사내 업무 도구·AI 에이전트 공용 데이터 플랫폼을 함께 담당하며, 제품 백엔드와 AWS·Azure 배포·운영 인프라를 구축했습니다.',
+      'Owned product backend and AWS/Azure deployment and operations infrastructure across both the customer-facing game community analytics SaaS (Diimsum, from first customer through multiple PoCs) and an internal platform enabling staff tools and AI agents to share the same data.',
     ],
     projects: [
       {
@@ -115,8 +115,20 @@ export const experience: readonly Experience[] = [
         detail: ['집계 대상을 먼저 좁히고 부분 인덱스를 적용해, 특정 게임 피드백 7,525건에서 쿼리 결과 해시가 일치하는 것을 확인했습니다. 별도 키워드 배치는 2,000건 제한 테스트에서 91초 → 0.77초(캐시 미적중 시 10초)로 단축했습니다.', 'Filtered input rows before aggregation and added a partial index, verifying identical result hashes on 7,525 feedback records for one game. Cut a separate 2,000-record capped keyword batch test from 91s to 0.77s (10s with an empty cache).'],
       },
       {
+        title: ['운영 DB 스키마·이력 정합화 및 Terraform·ECS 배포 자동화', 'Reconciled production DB schema history and automated Terraform/ECS deployments'],
+        detail: ['운영 RDS 실제 스키마와 Prisma 이력을 대조해 이미 적용된 변경 7건을 DDL 재실행 없이 이력만 정합화하고, CodePipeline에 동일 빌드 이미지 digest를 고정한 전용 ECS 마이그레이션 단계를 넣어 DB 변경 성공 시에만 앱이 배포되도록 구성했습니다. 파이프라인의 이미지 리비전 갱신과 Terraform 환경변수·시크릿 변경이 충돌하던 문제도 수정해 두 서비스의 운영 롤아웃 완료와 재실행 Terraform plan 무변경을 확인했습니다.', 'Reconciled seven already-applied changes between production RDS and Prisma history without re-running DDL, and added a dedicated ECS migration stage in CodePipeline pinned to the same build image digest so application rollout runs only after DB migration succeeds. Also fixed a conflict where Terraform environment and secret updates were dropped during pipeline image revisions, confirming production rollouts for both services and a clean zero-change Terraform plan.'],
+      },
+      {
+        title: ['IAM User 전면 폐기 및 EC2 Role·AWS IAM Identity Center(SSO) 전환', 'Retired all IAM users in favor of EC2 IAM roles and AWS IAM Identity Center (SSO)'],
+        detail: ['기존 IAM User를 모두 폐기하고, 기존 IAM 접근을 EC2 IAM Role 기반 제어와 AWS IAM Identity Center(SSO)로 전환했으며 IAM 구성을 Terraform으로 관리했습니다. 개발 환경 접근과 관리를 위해 Tailscale을 도입했습니다.', 'Retired all IAM users, replaced legacy IAM access with EC2 IAM role-based access control and AWS IAM Identity Center (SSO), and managed IAM configuration with Terraform. Proposed and introduced Tailscale for development environment access.'],
+      },
+      {
         title: ['13개 서비스 배포 코드 2,767줄 → 1,164줄', 'Reduced deployment code for 13 services from 2,767 to 1,164 lines'],
-        detail: ['서비스별 GitHub Actions 설정을 재사용 워크플로로 통합해 배포 정책과 AWS 인증을 중앙 관리하도록 바꿨고, 13개 서비스 중 12개에 적용했습니다. 개발 환경 접근과 관리를 위해 Tailscale을 도입했습니다.', 'Consolidated GitHub Actions settings into reusable workflows to centralize deployment policy and AWS authentication across 12 of 13 services. Proposed and introduced Tailscale for development environment access.'],
+        detail: ['서비스별 GitHub Actions 설정을 재사용 워크플로로 통합해 배포 정책과 AWS 인증을 중앙 관리하도록 바꿨고, 13개 서비스 중 12개에 적용했습니다.', 'Consolidated GitHub Actions settings into reusable workflows to centralize deployment policy and AWS authentication across 12 of 13 services.'],
+      },
+      {
+        title: ['사내 업무·AI 에이전트 데이터 KV → PostgreSQL 이전 리허설(359행 차이 0건)', 'Rehearsed KV-to-PostgreSQL migration for shared internal/AI agent data (0 diffs across 359 rows)'],
+        detail: ['할 일·회고·리뷰를 통째로 덮어쓰던 KV 저장 구조를 항목 단위 API와 PostgreSQL 테이블로 전환해 사내 웹 도구와 MCP AI 에이전트가 같은 데이터를 읽고 쓰도록 재설계했습니다. 운영에서 추출한 359행으로 백필을 리허설해 원래 KV 형태로 역복원한 결과와 원본 간 차이 0건을 검증했습니다.', 'Replaced whole-overwrite KV storage for tasks, retrospectives, and reviews with item-level APIs and PostgreSQL tables shared by internal web tools and MCP AI agents. Rehearsed the backfill on 359 rows extracted from production and verified zero differences when reconstructed back to the original KV format.'],
       },
       {
         title: ['하위호환 PostgreSQL 마이그레이션 및 ECS 배포 장애 해결', 'Backward-compatible PostgreSQL migration and ECS deployment fix'],
@@ -125,10 +137,6 @@ export const experience: readonly Experience[] = [
       {
         title: ['권한 제한 자연어 SQL(pgvector RAG · RLS) 및 커뮤니티 지표 통합', 'Permission-scoped natural-language SQL (pgvector RAG, RLS) and unified community metrics'],
         detail: ['pgvector 기반 RAG와 자연어→SQL을 구현하고, 실행 전 SQL 구조 검사와 PostgreSQL 행 단위 보안(RLS)으로 조회 범위를 제한했습니다. 커뮤니티별 추천·비추천·조회수를 공통 필드로 정규화하고 기존 값 보강과 읽기 권한 보존을 검증했습니다.', 'Implemented pgvector-backed RAG and natural-language SQL, restricting query scope with pre-execution SQL structure validation and PostgreSQL row-level security (RLS). Normalized upvotes, downvotes, and views across communities and tested value enrichment and read-permission preservation.'],
-      },
-      {
-        title: ['데이터 수집 누락 격리·재수집 및 Datadog 관측 구성', 'Isolated crawl failures for retry and added Datadog observability'],
-        detail: ['여러 플랫폼의 일시적 원본 오류를 게시물 단위로 격리하고 오류 유형별 중단·재시도 기준을 분리해 실패 항목을 다음 실행에서 재수집하도록 구현했습니다. 실패 실행의 처리 결과와 댓글 신선도까지 집계하고, Datadog 지표와 채널 단위 로그로 이상 추세를 추적할 수 있게 구성했습니다.', 'Isolated transient source errors at the post level across platforms, separated retryable errors from fatal ones, and recorded failed items for retry on the next run. Added outcome tracking for failed runs, comment freshness checks, Datadog metrics for platform trends, and logs for pinpointing affected channels.'],
       },
     ],
   },
