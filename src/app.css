@@ -6,8 +6,8 @@
   background: var(--background);
   color-scheme: light;
   --prussian-blue: #003153;
-  --background: white;
-  --surface: white;
+  --background: color-mix(in srgb, var(--prussian-blue) 3%, white);
+  --surface: color-mix(in srgb, var(--prussian-blue) 10%, white);
   --ink: black;
   --border: color-mix(in srgb, var(--prussian-blue) 21%, white);
   --accent: var(--prussian-blue);
@@ -18,9 +18,9 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --background: black;
+  --background: rgb(10, 10, 10);
   --surface: color-mix(in srgb, var(--prussian-blue) 30%, black);
-  --ink: white;
+  --ink: rgb(211, 211, 211);
   --border: color-mix(in srgb, white 29%, var(--prussian-blue));
   --accent: color-mix(in srgb, white 76%, var(--prussian-blue));
   --button: var(--accent);
@@ -100,12 +100,6 @@ main:focus {
 
 .brand img {
   border-radius: 50%;
-}
-
-.brand img,
-.cover img,
-.topic-image {
-  filter: grayscale(1);
 }
 
 nav {
