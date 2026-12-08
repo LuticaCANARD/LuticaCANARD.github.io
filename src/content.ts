@@ -126,7 +126,7 @@ export const experience: readonly Experience[] = [
           },
           {
             title: { ko: '하위호환 PostgreSQL 마이그레이션 및 ECS 배포 장애 해결', en: 'Made a PostgreSQL migration backward-compatible and fixed an ECS deployment failure' },
-            detail: { ko: '댓글 수 필드를 이전하면서 구·신 버전의 공존을 위해 이중 쓰기와 하위호환 읽기를 설계했습니다. 최대 약 130만 행을 5,000행씩 처리하는 백필을 구현하고, 10분을 넘긴 ECS 마이그레이션이 실패로 판정되는 문제를 수정했습니다. 운영 대상 워크플로 성공을 확인했으며 실제 갱신 행 수는 미확인입니다.', en: 'Designed dual writes and backward-compatible reads so old and new versions could coexist during a comment-count migration. Implemented a backfill for up to roughly 1.3 million rows in batches of 5,000 and fixed ECS deployments falsely marking migrations over ten minutes as failures. The workflow targeting production passed; the actual number of updated rows is unverified.' },
+            detail: { ko: '댓글 수 필드를 이전하면서 구·신 버전의 공존을 위해 이중 쓰기와 하위호환 읽기를 설계했습니다. 최대 약 130만 행을 5,000행씩 처리하는 백필을 구현하고, 10분을 넘긴 ECS 마이그레이션이 실패로 판정되는 문제를 수정했습니다.', en: 'Designed dual writes and backward-compatible reads so old and new versions could coexist during a comment-count migration. Implemented a backfill for up to roughly 1.3 million rows in batches of 5,000 and fixed ECS deployments falsely marking migrations over ten minutes as failures.' },
           },
           {
             title: { ko: 'API 평균 응답 19초 → 35ms, 5xx 오류 48,000건 → 0건', en: 'Reduced average API response from 19s to 35ms and 5xx errors from 48,000 to zero in the measured period' },
