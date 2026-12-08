@@ -28,13 +28,10 @@ export type Project = {
   type: Translated
   description: Translated
   stack: readonly string[]
-  note?: string
-} & (
-  | { file: string; repository?: never }
-  | { repository: string; file?: never }
-)
+  repository: string
+}
 
-type PublishedProject = Extract<Project, { repository: string }> & { highlights: readonly Translated[] }
+type PublishedProject = Project & { highlights: readonly Translated[] }
 
 export const recentProjects: readonly PublishedProject[] = [
   {
@@ -160,6 +157,17 @@ export const experience: readonly Experience[] = [
     ],
   },
   {
+    organization: '힐버트로보틱스 · Hilbert Robotics',
+    period: ['2024–현재', '2024–present'],
+    role: ['등기감사 · 기술 자문 및 개발 기여', 'Statutory Auditor · Technical Advisor and Contributor'],
+    projects: [
+      {
+        title: ['자체 인프라에서 약 3초 지연의 실시간 영상 스트리밍', 'Built a self-hosted live video pipeline with about three seconds of latency'],
+        detail: ['FFmpeg 기반 영상 스트리밍 파이프라인을 구축하고, 로봇 노드 간 실시간 통신 시스템 개발에 기여했습니다.', 'Built an FFmpeg-based video streaming pipeline and contributed to real-time communication between robot nodes.'],
+      },
+    ],
+  },
+  {
     organization: '나루메이트 · Naru Mate',
     period: ['2026.06–현재', 'Jun 2026–present'],
     role: ['기술 자문', 'Technical Advisor'],
@@ -174,52 +182,12 @@ export const experience: readonly Experience[] = [
       },
     ],
   },
-  {
-    organization: '힐버트로보틱스 · Hilbert Robotics',
-    period: ['2024–현재', '2024–present'],
-    role: ['등기감사 · 기술 자문 및 개발 기여', 'Statutory Auditor · Technical Advisor and Contributor'],
-    projects: [
-      {
-        title: ['자체 인프라에서 약 3초 지연의 실시간 영상 스트리밍', 'Built a self-hosted live video pipeline with about three seconds of latency'],
-        detail: ['FFmpeg 기반 영상 스트리밍 파이프라인을 구축하고, 로봇 노드 간 실시간 통신 시스템 개발에 기여했습니다.', 'Built an FFmpeg-based video streaming pipeline and contributed to real-time communication between robot nodes.'],
-      },
-    ],
-  },
 ]
 
 export const qualifications = [
   { name: ['정보처리기사', 'Engineer Information Processing'], issuer: 'HRD Korea', date: '2025-09' },
   { name: ['일본어능력시험 JLPT N2', 'Japanese-Language Proficiency Test N2'], issuer: 'The Japan Foundation', date: '2021-02' },
 ] as const
-
-export const pastProjects: readonly Project[] = [
-  {
-    title: 'Age of Galaxy 2', slug: 'age-of-galaxy-2', file: 'AOG2', type: ['게임', 'Game'],
-    description: ['Unity로 개발한 3D 모바일 게임 프로젝트.', 'A 3D mobile game project built with Unity.'],
-    stack: ['Unity', 'C#', 'PHP', 'PostgreSQL'],
-  },
-  {
-    title: 'Luneer', slug: 'luneer', file: 'Luneer_site', type: ['웹', 'Web'],
-    description: ['SvelteKit으로 제작한 팀 Luneer의 공식 웹사이트.', 'The official Team Luneer website, built with SvelteKit.'],
-    stack: ['SvelteKit', 'JavaScript'],
-  },
-  {
-    title: 'Lathion', slug: 'lathion', file: 'Lathion', type: ['게임 서버', 'Game server'],
-    description: ['FastAPI 기반 게임 서버와 Unity를 사용한 팀 프로젝트.', 'A team project with a FastAPI game server and Unity.'],
-    stack: ['Python', 'FastAPI', 'Unity'],
-    note: 'Lathion_pj1',
-  },
-  {
-    title: 'Crypto Conquer', slug: 'crypto-conquer', file: 'cryptoconquer', type: ['웹 게임', 'Web game'],
-    description: ['JavaScript와 PHP로 개발한 웹 게임 프로젝트.', 'A web game project developed with JavaScript and PHP.'],
-    stack: ['JavaScript', 'PHP', 'PostgreSQL'],
-  },
-  {
-    title: 'Conquer AI Simulator', slug: 'conquer-ai-simulator', file: 'conquer_api', type: ['시뮬레이션', 'Simulation'],
-    description: ['Python과 Flask를 사용한 Conquer 시뮬레이션 프로젝트.', 'A Conquer simulation project using Python and Flask.'],
-    stack: ['Python', 'Flask', 'Docker', 'PostgreSQL'],
-  },
-]
 
 export const categories = {
   vrchat: ['VRChat', 'VRChat'],
@@ -237,29 +205,4 @@ export interface Post {
   description?: string
 }
 
-export const posts: readonly Post[] = [
-  { slug: 'VRCwithWeb', title: 'VRChat과 웹 연동', category: 'vrchat', description: 'String Loader와 Image Loader의 개념과 사용법' },
-  { slug: 'GitTutorial', title: 'Git의 개념과 사용법', category: 'development', description: '브랜치, 커밋, 협업 전략 기초' },
-  { slug: 'CanaRinLib', title: 'Cana Rinn 도서관 프로젝트', category: 'vrchat', description: 'VRChat 도서관 월드의 설계와 자료 구성' },
-  { slug: 'VRCUdonNetwork', title: 'Udon Network', category: 'vrchat' },
-  { slug: 'Lathion_pj1', title: 'Lathion 프로젝트의 시작', category: 'development' },
-  { slug: 'Jupitervscode', title: 'VS Code에서 Jupyter Notebook 사용하기', category: 'development' },
-  { slug: 'Making_blog', title: '블로그 만들기 일대기', category: 'development' },
-  { slug: 'knutsutdy/devculture', title: '개발 문화에 대한 단상', category: 'development' },
-  { slug: 'let/31/SQL/StartMYSQL', title: 'MySQL 시작하기', category: 'study' },
-  { slug: 'let/31/SQL/let1', title: '데이터베이스 기초', category: 'study' },
-  { slug: 'let/31/ml/let1', title: '기계학습 · 시그모이드 함수', category: 'study' },
-  { slug: 'let/31/algo/let1', title: '알고리즘 기초', category: 'study' },
-  { slug: 'let/31/cal/let1', title: '컴퓨터구조 · 2주차', category: 'study' },
-  { slug: 'let/31/cal/let2', title: '컴퓨터구조 · 명령어 집합', category: 'study' },
-  { slug: 'let/31/cal/let3', title: '컴퓨터구조 · 리틀 엔디언과 빅 엔디언', category: 'study' },
-  { slug: 'let/31/control/let1', title: '제어공학 · 회로와 기계 시스템', category: 'study' },
-  { slug: 'let/31/control/let2', title: '제어공학 · 상태공간 모델링', category: 'study' },
-  { slug: 'let/31/control/let3', title: '제어공학 · 블록선도와 상태공간', category: 'study' },
-  { slug: 'let/31/control/let4', title: '제어공학 · 표준형과 제어기', category: 'study' },
-  { slug: 'let/31/control/let5', title: '제어공학 · 안정도', category: 'study' },
-  { slug: 'let/31/epe/let1', title: '전력공학 · 교류 기초', category: 'study' },
-  { slug: 'let/31/epe/let2', title: '전력공학 · 3상 교류전력', category: 'study' },
-  { slug: 'let/31/epe/let3', title: '전력공학 · 3상 평형', category: 'study' },
-  { slug: 'life_2023march', title: '2023년 3월의 회고', category: 'journal' },
-]
+export const posts: readonly Post[] = []

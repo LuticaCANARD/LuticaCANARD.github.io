@@ -1,0 +1,28 @@
+import type { Post } from '../../src/content'
+
+export const archivedPosts: readonly Post[] = [
+  { slug: 'VRCwithWeb', title: 'VRChat과 웹 연동', category: 'vrchat', description: 'String Loader와 Image Loader의 개념과 사용법' },
+  { slug: 'GitTutorial', title: 'Git의 개념과 사용법', category: 'development', description: '브랜치, 커밋, 협업 전략 기초' },
+  { slug: 'CanaRinLib', title: 'Cana Rinn 도서관 프로젝트', category: 'vrchat', description: 'VRChat 도서관 월드의 설계와 자료 구성' },
+  { slug: 'VRCUdonNetwork', title: 'Udon Network', category: 'vrchat' },
+  { slug: 'Lathion_pj1', title: 'Lathion 프로젝트의 시작', category: 'development' },
+  { slug: 'Jupitervscode', title: 'VS Code에서 Jupyter Notebook 사용하기', category: 'development' },
+  { slug: 'Making_blog', title: '블로그 만들기 일대기', category: 'development' },
+  { slug: 'knutsutdy/devculture', title: '개발 문화에 대한 단상', category: 'development' },
+  { slug: 'let/31/SQL/StartMYSQL', title: 'MySQL 시작하기', category: 'study' },
+  { slug: 'let/31/SQL/let1', title: '데이터베이스 기초', category: 'study' },
+  { slug: 'let/31/ml/let1', title: '기계학습 · 시그모이드 함수', category: 'study' },
+  { slug: 'let/31/algo/let1', title: '알고리즘 기초', category: 'study' },
+  { slug: 'let/31/cal/let1', title: '컴퓨터구조 · 2주차', category: 'study' },
+  { slug: 'let/31/cal/let2', title: '컴퓨터구조 · 명령어 집합', category: 'study' },
+  { slug: 'let/31/cal/let3', title: '컴퓨터구조 · 리틀 엔디언과 빅 엔디언', category: 'study' },
+  { slug: 'let/31/control/let1', title: '제어공학 · 회로와 기계 시스템', category: 'study' },
+  { slug: 'let/31/control/let2', title: '제어공학 · 상태공간 모델링', category: 'study' },
+  { slug: 'let/31/control/let3', title: '제어공학 · 블록선도와 상태공간', category: 'study' },
+  { slug: 'let/31/control/let4', title: '제어공학 · 표준형과 제어기', category: 'study' },
+  { slug: 'let/31/control/let5', title: '제어공학 · 안정도', category: 'study' },
+  { slug: 'let/31/epe/let1', title: '전력공학 · 교류 기초', category: 'study' },
+  { slug: 'let/31/epe/let2', title: '전력공학 · 3상 교류전력', category: 'study' },
+  { slug: 'let/31/epe/let3', title: '전력공학 · 3상 평형', category: 'study' },
+  { slug: 'life_2023march', title: '2023년 3월의 회고', category: 'journal' },
+]

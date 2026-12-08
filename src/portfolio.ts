@@ -51,7 +51,6 @@ export const activities: readonly Activity[] = [
     ],
     sources: [
       { title: ['도입 사례 인터뷰', 'Adoption interview'], url: 'https://vr-lifemagazine.com/vcap-vrcgakuen/' },
-      { title: ['バーチャル学会 2025 발표 논문', 'Virtual Conference 2025 paper'], url: 'https://www.jstage.jst.go.jp/article/vconf/2025/0/2025_125/_article/-char/ja/' },
     ],
   },
 ]
