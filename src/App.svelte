@@ -10,6 +10,7 @@
   import { copy } from './locale'
   import SiteHeader from './components/layout/SiteHeader.svelte'
   import SiteFooter from './components/layout/SiteFooter.svelte'
+  import PixelField from './components/PixelField.svelte'
   import NotFound from './lib/routers/error/index.svelte'
   import HomePage from './lib/routers/home/index.svelte'
   import ProjectsPage from './lib/routers/projects/index.svelte'
@@ -103,6 +104,8 @@
 <svelte:head>
   <title>{title ? title + ' · Lutica Lab' : 'Lutica Lab'}</title>
 </svelte:head>
+
+<PixelField {dark} />
 
 <a
   class="skip-link"
