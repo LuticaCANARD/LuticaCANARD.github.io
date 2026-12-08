@@ -1,37 +1,28 @@
 {
   "name": "lutica-blog",
+  "version": "3.0.0",
   "private": true,
-  "version": "2.0.0",
   "type": "module",
+  "engines": {
+    "node": "^22.12 || >=24"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "sass": "sass ./src/app.scss ./src/app.css",
-    "deploy": "node ./scripts/deploy_post.js"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.10.0",
-    "@sveltejs/vite-plugin-svelte": "^3.1.2",
-    "eslint": "^9.10.0",
-    "globals": "^15.9.0",
-    "prettier": "^3.3.3",
-    "prism-themes": "^1.9.0",
-    "prismjs": "^1.29.0",
-    "svelte": "^4.2.19",
-    "svelte-spa-router": "^4.0.1",
-    "vite": "^5.4.5"
+    "check": "svelte-check --tsconfig ./tsconfig.json"
   },
   "dependencies": {
-    "code-prettify": "^0.1.0",
-    "katex": "^0.16.11",
-    "sass": "^1.78.0",
-    "scss": "^0.2.4",
-    "svelte-i18n": "^4.0.0",
-    "svelte-katex": "^0.1.2",
-    "svelte-markdown": "^0.4.1",
-    "svelte-prism": "^1.1.6",
-    "tailwindcss": "^3.4.11",
-    "utterances-svelte-component": "^1.0.0"
+    "dompurify": "^3.5.1",
+    "katex": "^0.19.1",
+    "marked": "^18.4.1"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^24.19.4",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
   }
 }
