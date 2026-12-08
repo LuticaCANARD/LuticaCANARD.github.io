@@ -99,7 +99,7 @@ type Experience = {
 export const experience: readonly Experience[] = [
   {
     organization: '비바시티 · Vivacity',
-    period: ['2025.05–현재', 'May 2025–present'],
+    period: ['2025.05 ~ 현재', 'May 2025 ~ present'],
     role: ['플랫폼·인프라 엔지니어', 'Platform / Infrastructure Engineer'],
     summary: [
       '게임 커뮤니티 분석 SaaS Diimsum의 첫 고객을 확보하고 여러 PoC를 진행했습니다. 제품 백엔드, 사내 업무 도구와 AI 에이전트 공용 데이터 플랫폼, AWS·Azure 배포·운영 인프라를 구축하고 운영했습니다.',
@@ -111,7 +111,7 @@ export const experience: readonly Experience[] = [
         achievements: [
           {
             title: ['수집 누락을 탐지하고 실패 항목을 재수집', 'Made missing records detectable and retryable'],
-            detail: ['여러 플랫폼에서 일시적 오류를 게시물 단위로 격리하고 실패 항목을 기록해 다음 실행에서 재수집하도록 했습니다. 실패한 실행의 처리 결과를 집계해 Datadog 지표로 플랫폼별 추세를, 로그로 문제 채널을 확인할 수 있게 했습니다. 운영 경보 전달과 누락률 개선은 미검증입니다. 신규 수집원 Feature Upvote는 실페이지 댓글 333개 파싱과 릴리스 워크플로 성공까지 확인했습니다. 첫 운영 수집 결과는 미확인입니다.', 'Isolated transient failures per post across platforms, logged failed records for retry on the next run, and reported outcomes even when a crawl failed. Datadog metrics show platform trends and logs identify affected channels. Production alert delivery and the effect on missing-record rates remain unverified. For the new Feature Upvote source, verified parsing all 333 comments on a live page and a successful release workflow. The first production collection remains unverified.'],
+            detail: ['여러 플랫폼에서 일시적 오류를 게시물 단위로 격리하고 실패 항목을 기록해 다음 실행에서 재수집하도록 했습니다. 실패한 실행의 처리 결과를 집계해 Datadog 지표로 플랫폼별 추세를, 로그로 문제 채널을 확인할 수 있게 했습니다.', 'Isolated transient failures per post across platforms, logged failed records for retry on the next run, and reported outcomes even when a crawl failed. Datadog metrics show platform trends and logs identify affected channels. Production alert delivery and the effect on missing-record rates remain unverified.'],
           },
         ],
       },
@@ -141,7 +141,7 @@ export const experience: readonly Experience[] = [
           },
           {
             title: ['운영 DB 스키마 이력 7건 정합화 및 안전한 롤아웃', 'Reconciled seven production schema changes and gated application rollout on migration success'],
-            detail: ['운영 RDS 스키마와 Prisma 이력을 대조해 이미 적용된 변경 7건을 DDL 재실행 없이 정합화했습니다. CodePipeline에서 앱과 같은 빌드 이미지 digest로 전용 ECS 마이그레이션을 실행하고, 성공한 경우에만 앱을 배포하도록 구성했습니다. 이미지 리비전 갱신과 Terraform 환경변수·시크릿 변경의 충돌을 해결해 두 서비스의 운영 롤아웃과 재실행한 terraform plan에서 변경 없음을 확인했습니다.', 'Reconciled seven already-applied changes between production RDS and Prisma history without rerunning DDL. CodePipeline runs a dedicated ECS migration with the same build image digest as the app and deploys the app only after migration succeeds. Fixed conflicts between image revisions and Terraform environment and secret updates, verified production rollouts for both services, and confirmed a subsequent terraform plan had no changes.'],
+            detail: ['운영 RDS 스키마와 Prisma 이력을 대조해 이미 적용된 변경 7건을 DDL 재실행 없이 정합화했습니다. CodePipeline에서 앱과 같은 빌드 이미지 digest로 전용 ECS 마이그레이션을 실행하고, 성공한 경우에만 앱을 배포하도록 구성했습니다.', 'Reconciled seven already-applied changes between production RDS and Prisma history without rerunning DDL. CodePipeline runs a dedicated ECS migration with the same build image digest as the app and deploys the app only after migration succeeds.'],
           },
           {
             title: ['13개 서비스 배포 코드 2,767줄 → 1,164줄(약 58% 감소)', 'Cut deployment code for 13 services from 2,767 to 1,164 lines (about 58%)'],
@@ -162,11 +162,7 @@ export const experience: readonly Experience[] = [
           },
           {
             title: ['Deep Dive 자연어 SQL에 권한 제한을 적용하고 커뮤니티 지표 통합', 'Scoped Deep Dive’s natural-language SQL by permission and unified community metrics'],
-            detail: ['pgvector 기반 RAG와 자연어→SQL을 구현하고, 실행 전 SQL 구조 검사와 PostgreSQL 행 수준 보안(RLS)으로 조회 범위를 제한했습니다. 추천·비추천·조회수를 공통 필드로 맞추고, 기존 값 보강과 읽기 권한 보존을 테스트했습니다. 기본 브랜치에 반영했으며 고객 질의 품질 변화는 미측정입니다.', 'Implemented pgvector-backed RAG and natural-language SQL with pre-execution SQL structure checks and PostgreSQL row-level security. Normalized upvotes, downvotes, and views and tested backfilling existing values and preserving read permissions. Merged to main; the effect on customer query quality has not been measured.'],
-          },
-          {
-            title: ['Microsoft Teams 키워드 알림 연동', 'Implemented Microsoft Teams keyword alerts'],
-            detail: ['고객 테넌트에 묶인 일회용 연결 코드와 키워드 알림, 연결 해제 시 규칙 비활성화를 구현했습니다. 코드 동시 사용·다른 테넌트 연결 거부를 로컬에서 검증하고 Slack 회귀 테스트를 수행했습니다. 기본 브랜치에 반영했으며 운영 기능은 비활성 상태이고 고객 테넌트 실발송은 미검증입니다.', 'Implemented tenant-bound one-time pairing codes, keyword notifications, and rule deactivation on disconnect. Tested concurrent code use and rejection of cross-tenant pairing locally and regression-tested Slack. Merged to main with the production feature disabled; delivery to customer tenants is unverified.'],
+            detail: ['pgvector 기반 RAG와 자연어→SQL을 구현하고, 실행 전 SQL 구조 검사와 PostgreSQL 행 수준 보안(RLS)으로 조회 범위를 제한했습니다. 추천·비추천·조회수를 공통 필드로 맞추고, 기존 값 보강과 읽기 권한 보존을 테스트했습니다.', 'Implemented pgvector-backed RAG and natural-language SQL with pre-execution SQL structure checks and PostgreSQL row-level security. Normalized upvotes, downvotes, and views and tested backfilling existing values and preserving read permissions.'],
           },
         ],
       },
@@ -174,7 +170,7 @@ export const experience: readonly Experience[] = [
   },
   {
     organization: '나노인터렉티브 · Nano Interactive',
-    period: ['2022.04–2025.04', 'Apr 2022–Apr 2025'],
+    period: ['2022.04 ~ 2025.04', 'Apr 2022 ~ Apr 2025'],
     role: ['게임·풀스택 엔지니어', 'Game / Full-stack Engineer'],
     projects: [
       {
@@ -193,7 +189,7 @@ export const experience: readonly Experience[] = [
   },
   {
     organization: '힐버트로보틱스 · Hilbert Robotics',
-    period: ['2024–현재', '2024–present'],
+    period: ['2024 ~ 현재', '2024 ~ present'],
     role: ['등기감사 · 기술 자문 및 개발 기여', 'Statutory Auditor · Technical Advisor and Contributor'],
     projects: [
       {
@@ -204,7 +200,7 @@ export const experience: readonly Experience[] = [
   },
   {
     organization: '나루메이트 · Naru Mate',
-    period: ['2026.06–현재', 'Jun 2026–present'],
+    period: ['2026.06 ~ 현재', 'Jun 2026 ~ present'],
     role: ['기술 자문', 'Technical Advisor'],
     projects: [
       {
