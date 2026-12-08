@@ -46,7 +46,7 @@
   let theme = $state(localStorage.getItem('lutica-theme'))
   let systemDark = $state(matchMedia('(prefers-color-scheme: dark)').matches)
   let dark = $derived(theme ? theme === 'dark' : systemDark)
-  let language: Language = $derived(english ? 1 : 0)
+  let language: Language = $derived(english ? 'en' : 'ko')
   let t = $derived(copy[language])
   let category = $state<Category | ''>('')
   let main: HTMLElement

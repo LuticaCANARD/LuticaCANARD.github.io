@@ -14,7 +14,7 @@
 
 {#snippet achievementList(achievements: readonly Achievement[])}
   <ul class="experience-projects achievement-list">
-    {#each achievements as achievement (achievement.title[0])}
+    {#each achievements as achievement (achievement.title.ko)}
       <li>
         <strong>{achievement.title[language]}</strong>
         <p>{achievement.detail[language]}</p>
@@ -50,7 +50,7 @@
       {t.technicalStack}
     </h2>
     <dl class="portfolio-stack">
-      {#each technicalStack as group (group.label[0])}
+      {#each technicalStack as group (group.label.ko)}
         <dt>{group.label[language]}</dt>
         <dd>{group.tools.join(' · ')}</dd>
       {/each}
@@ -69,7 +69,7 @@
             <p class="experience-description">{entry.summary[language]}</p>
           {/if}
           {#if entry.projectGroups}
-            {#each entry.projectGroups as group (group.heading[0])}
+            {#each entry.projectGroups as group (group.heading.ko)}
               <h4 class="achievement-group-title">{group.heading[language]}</h4>
               {@render achievementList(group.achievements)}
             {/each}
@@ -129,7 +129,7 @@
           <p class="experience-description">{project.description[language]}</p>
           {#if project.highlights}
             <ul class="experience-projects">
-              {#each project.highlights as highlight (highlight[0])}
+              {#each project.highlights as highlight (highlight.ko)}
                 <li>{highlight[language]}</li>
               {/each}
             </ul>
