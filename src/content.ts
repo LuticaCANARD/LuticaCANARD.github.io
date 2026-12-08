@@ -109,11 +109,11 @@ export const experience: readonly Experience[] = [
     },
     projectGroups: [
       {
-        heading: { ko: '수집 안정성', en: 'Collection reliability' },
+        heading: { ko: '태스크 안정성', en: 'Task reliability' },
         achievements: [
           {
-            title: { ko: '수집 누락을 탐지하고 실패 항목을 재수집', en: 'Made missing records detectable and retryable' },
-            detail: { ko: '여러 플랫폼에서 일시적 오류를 게시물 단위로 격리하고 실패 항목을 기록해 다음 실행에서 재수집하도록 했습니다. 실패한 실행의 처리 결과를 집계해 Datadog 지표로 플랫폼별 추세를, 로그로 문제 채널을 확인할 수 있게 했습니다.', en: 'Isolated transient failures per post across platforms, logged failed records for retry on the next run, and reported outcomes even when a crawl failed. Datadog metrics show platform trends and logs identify affected channels. Production alert delivery and the effect on missing-record rates remain unverified.' },
+            title: { ko: '데이터 정합성을 위한 누락 항목 추적', en: 'Tracking missing records for data integrity' },
+            detail: { ko: '일시적 오류로 처리되지 않은 게시물을 개별 기록해 다음 실행에서 다시 처리하도록 했습니다. 작업이 중단돼도 처리 결과를 남겨 Datadog 지표로 플랫폼별 실패 추세를 파악하고, 로그로 영향을 받은 채널을 확인할 수 있게 했습니다.', en: 'I tracked posts that failed to process so the next run could retry them. Processing outcomes were recorded even when a job stopped. Datadog metrics showed failure trends by platform, and logs identified affected channels. Production alert delivery and the effect on missing-record rates remain unverified.' },
           },
         ],
       },
@@ -122,7 +122,7 @@ export const experience: readonly Experience[] = [
         achievements: [
           {
             title: { ko: 'PostgreSQL 키워드 대시보드 쿼리 11.9초 → 0.3초', en: 'Cut a PostgreSQL keyword dashboard query from 11.9s to 0.3s' },
-            detail: { ko: '집계 대상을 먼저 좁히고 부분 인덱스를 적용해 특정 게임 피드백 7,525건의 쿼리 결과 해시 일치를 확인했습니다. 별도 키워드 배치는 2,000건 제한 테스트에서 91초 → 0.77초로 줄었으며, 캐시가 비었을 때는 10초였습니다.', en: 'Filtered input before aggregation and added a partial index. Result hashes matched on 7,525 feedback records for one game. A separate keyword batch went from 91s to 0.77s in a 2,000-record capped test, or 10s with an empty cache.' },
+            detail: { ko: '집계 대상을 먼저 좁히고 부분 인덱스를 적용해 특정 게임 피드백 7,525건의 쿼리 결과 해시 일치를 확인했습니다. 별도 키워드 배치는 2,000건 제한 테스트에서 91초 → 0.77초로 줄었습니다.', en: 'Filtered input before aggregation and added a partial index. Result hashes matched on 7,525 feedback records for one game. A separate keyword batch went from 91s to 0.77s in a 2,000-record capped test.' },
           },
           {
             title: { ko: '하위호환 PostgreSQL 마이그레이션 및 ECS 배포 장애 해결', en: 'Made a PostgreSQL migration backward-compatible and fixed an ECS deployment failure' },
@@ -139,7 +139,7 @@ export const experience: readonly Experience[] = [
         achievements: [
           {
             title: { ko: 'Terraform·ECS 운영 자동화 및 RDS 복구 훈련', en: 'Automated AWS operations with Terraform and ECS and ran an RDS recovery drill' },
-            detail: { ko: 'ECS/Fargate 전환과 Terraform·GitHub Actions·CodeDeploy 도입으로 수동 배포·환경 관리 시간은 약 50%, 월 인프라 비용은 약 33% 줄어든 것으로 추정했습니다. Deep Dive 장애 대응 사례는 약 3시간 → 1시간으로 단축했습니다. RDS 훈련에서 복원 가능 시점 지연 6분 31초, 복원·데이터 검증 22분 46초를 측정했습니다. 서비스 전환 시간은 측정 범위에서 제외했습니다.', en: 'Moved workloads to ECS/Fargate and introduced Terraform, GitHub Actions, and CodeDeploy. Operational estimates showed about 50% less manual deployment and environment management time and 33% lower monthly infrastructure costs. One Deep Dive incident response went from about three hours to one. An RDS drill measured 6m 31s of lag in the latest restorable point and 22m 46s for restoration and data validation, excluding service cutover.' },
+            detail: { ko: 'ECS/Fargate 전환과 Terraform·GitHub Actions·CodeDeploy 도입으로 수동 배포·환경 관리 시간은 약 50%, 월 인프라 비용은 약 33% 줄어든 것으로 추정했습니다. Deep Dive 장애 대응 사례는 약 3시간 → 1시간으로 단축했습니다. RDS 훈련에서 복원 가능 시점 지연 6분 31초, 복원·데이터 검증 22분 46초를 측정했습니다.', en: 'Moved workloads to ECS/Fargate and introduced Terraform, GitHub Actions, and CodeDeploy. Operational estimates showed about 50% less manual deployment and environment management time and 33% lower monthly infrastructure costs. One Deep Dive incident response went from about three hours to one. An RDS drill measured 6m 31s of lag in the latest restorable point and 22m 46s for restoration and data validation.' },
           },
           {
             title: { ko: '운영 DB 스키마 이력 7건 정합화 및 안전한 롤아웃', en: 'Reconciled seven production schema changes and gated application rollout on migration success' },
