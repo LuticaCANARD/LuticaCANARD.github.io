@@ -1,10 +1,18 @@
 <script lang="ts">
-  import { contacts, experience, qualifications, type Language } from '../content'
+  import { contacts, experience, qualifications, type Achievement, type Language } from '../content'
   import type { Copy } from '../locale'
   import { activities, portfolioProjects, technicalStack } from '../portfolio'
 
   let { t, language }: { t: Copy; language: Language } = $props()
 </script>
+
+{#snippet achievementList(achievements: readonly Achievement[])}
+  <ul class="experience-projects achievement-list">
+    {#each achievements as achievement (achievement.title[0])}
+      <li><strong>{achievement.title[language]}</strong><p>{achievement.detail[language]}</p></li>
+    {/each}
+  </ul>
+{/snippet}
 
 <article class="reading portfolio">
   <section class="portfolio-page" aria-labelledby="portfolio-experience">
@@ -40,11 +48,14 @@
           {#if entry.summary}
             <p class="experience-description">{entry.summary[language]}</p>
           {/if}
-          <ul class="experience-projects achievement-list">
-            {#each entry.projects as project (project.title[0])}
-              <li><strong>{project.title[language]}</strong><p>{project.detail[language]}</p></li>
+          {#if entry.projectGroups}
+            {#each entry.projectGroups as group (group.heading[0])}
+              <h4 class="achievement-group-title">{group.heading[language]}</h4>
+              {@render achievementList(group.achievements)}
             {/each}
-          </ul>
+          {:else}
+            {@render achievementList(entry.projects)}
+          {/if}
         </li>
       {/each}
     </ul>
@@ -62,11 +73,7 @@
           <p class="experience-role">{activity.role[language]}</p>
           <p class="experience-description">{activity.description[language]}</p>
           {#if activity.highlights}
-            <ul class="experience-projects achievement-list">
-              {#each activity.highlights as highlight (highlight.title[0])}
-                <li><strong>{highlight.title[language]}</strong><p>{highlight.detail[language]}</p></li>
-              {/each}
-            </ul>
+            {@render achievementList(activity.highlights)}
           {/if}
           {#if activity.sources}
             <div class="source-links">

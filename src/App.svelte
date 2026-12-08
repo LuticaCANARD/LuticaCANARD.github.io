@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte'
   import {
-    categories, contacts, pastProjects, posts, recentProjects, topics,
+    categories, contacts, posts, recentProjects, topics,
     type Category, type Language,
   } from './content'
   import { copy } from './locale'
@@ -11,8 +11,10 @@
   import Portfolio from './components/Portfolio.svelte'
 
   const base = import.meta.env.BASE_URL
-  const nav = ['projects', 'writing', 'about', 'contact'] as const
-  const projects = [...recentProjects, ...pastProjects]
+  const hasPublishedPosts = posts.length > 0
+  const nav = hasPublishedPosts
+    ? ['projects', 'writing', 'about', 'contact'] as const
+    : ['projects', 'about', 'contact'] as const
   const categoryIds = Object.keys(categories) as Category[]
   const markdownUrl = (folder: string, file: string) => base + folder + '/' + file.split('/').map(encodeURIComponent).join('/') + '.md'
 
@@ -35,7 +37,7 @@
   let main: HTMLElement
   let section = $derived(nav.find((item) => path.split('/')[1] === item))
   let topic = $derived(topics.find((item) => path === '/about/' + item.id))
-  let project = $derived(projects.find((item) => path === '/projects/' + item.slug))
+  let project = $derived(recentProjects.find((item) => path === '/projects/' + item.slug))
   let post = $derived(posts.find((item) => path === '/writing/' + item.slug.toLowerCase()))
   let visiblePosts = $derived(category ? posts.filter((item) => item.category === category) : posts)
   let title = $derived(post?.title ?? project?.title ?? topic?.label ?? (section ? t.nav[section] : ''))
@@ -107,7 +109,9 @@
         <p class="intro">{t.intro}</p>
         <div class="hero-actions">
           <a class="button primary" href="#/projects">{t.nav.projects} <span aria-hidden="true">↗</span></a>
-          <a class="button secondary" href="#/writing">{t.nav.writing} <span aria-hidden="true">↗</span></a>
+          {#if hasPublishedPosts}
+            <a class="button secondary" href="#/writing">{t.nav.writing} <span aria-hidden="true">↗</span></a>
+          {/if}
         </div>
       </div>
       <figure class="cover">
@@ -124,22 +128,20 @@
       <ProjectCards projects={recentProjects.slice(0, 3)} heading="h3" {language} />
     </section>
 
-    <section class="home-section" aria-labelledby="featured-posts">
-      <div class="section-heading">
-        <h2 id="featured-posts">{t.featuredPosts}</h2>
-        <a href="#/writing">{t.allPosts} <span aria-hidden="true">↗</span></a>
-      </div>
-      <PostList posts={posts.slice(0, 3)} {language} />
-    </section>
+    {#if hasPublishedPosts}
+      <section class="home-section" aria-labelledby="featured-posts">
+        <div class="section-heading">
+          <h2 id="featured-posts">{t.featuredPosts}</h2>
+          <a href="#/writing">{t.allPosts} <span aria-hidden="true">↗</span></a>
+        </div>
+        <PostList posts={posts.slice(0, 3)} {language} />
+      </section>
+    {/if}
   {:else if path === '/projects'}
     <h1 class="page-title">{t.nav.projects}</h1>
     <section aria-labelledby="recent-projects">
       <div class="section-heading"><h2 id="recent-projects">{t.featuredProjects}</h2></div>
       <ProjectCards projects={recentProjects} heading="h3" {language} />
-    </section>
-    <section class="home-section" aria-labelledby="past-projects">
-      <div class="section-heading"><h2 id="past-projects">{t.pastProjects}</h2></div>
-      <ProjectCards projects={pastProjects} heading="h3" {language} />
     </section>
   {:else if project}
     <div class="reading">
@@ -150,15 +152,10 @@
         {#each project.stack as item (item)}<li>{item}</li>{/each}
       </ul>
       <div class="source-links">
-        {#if project.note}<a href={'#/writing/' + project.note}>{t.related} ↗</a>{/if}
-        {#if project.file}
-          <a href={markdownUrl('projects', project.file)}>{t.original} <span aria-hidden="true">↗</span></a>
-        {:else}
-          <a href={project.repository}>{t.repository} <span aria-hidden="true">↗</span></a>
-        {/if}
+        <a href={project.repository}>{t.repository} <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-  {:else if path === '/writing'}
+  {:else if hasPublishedPosts && path === '/writing'}
     <h1 class="page-title">{t.nav.writing}</h1>
     <div class="filters" aria-label={t.nav.writing} role="group">
       <button type="button" aria-pressed={category === ''} onclick={() => { category = '' }}>{t.all}</button>

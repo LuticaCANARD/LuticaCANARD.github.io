@@ -121,6 +121,7 @@ main { flex: 1; padding: 3.7rem 0 5.5rem; }
 .experience-projects li + li { margin-top: .2rem; }
 .achievement-list li + li { margin-top: .65rem; }
 .achievement-list p { margin: .18rem 0 0; }
+.achievement-group-title { margin: 1.35rem 0 .55rem; padding-block-start: .7rem; border-top: 1px solid var(--border); font-size: 1rem; }
 .portfolio-masthead { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; margin-bottom: 1.45rem; }
 .portfolio-masthead .page-title { margin-bottom: .55rem; }
 .portfolio-contact { display: flex; gap: .35rem 1rem; flex-wrap: wrap; font-size: .88rem; }
@@ -226,6 +227,7 @@ main { flex: 1; padding: 3.7rem 0 5.5rem; }
   .portfolio .experience-list > li { padding: 3mm 0; break-inside: avoid; }
   .portfolio .experience-list > :is(.career-entry, .activity-entry) { break-inside: auto; }
   :is(.career-entry, .activity-entry) > :is(.experience-heading, .experience-role) { break-after: avoid; }
+  .achievement-group-title { margin: 4mm 0 1.5mm; padding-block-start: 2mm; break-after: avoid; }
   .achievement-list > li { break-inside: avoid; }
   .portfolio .experience-heading :is(h3, h4) { font-size: 12pt; }
   .portfolio .experience-heading span, .portfolio .experience-role { font-size: 10pt; }
