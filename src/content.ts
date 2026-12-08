@@ -90,6 +90,7 @@ interface AchievementGroup {
 
 type Experience = {
   organization: string
+  website?: string
   period: Translated
   role: Translated
   summary?: Translated
@@ -191,8 +192,10 @@ export const experience: readonly Experience[] = [
   },
   {
     organization: '힐버트로보틱스 · Hilbert Robotics',
+    website: 'https://hilbert-robotics.com/',
     period: { ko: '2024 ~ 현재', en: '2024 ~ present' },
     role: { ko: '등기감사 · 기술 자문 및 개발 기여', en: 'Statutory Auditor · Technical Advisor and Contributor' },
+    summary: { ko: '회사 웹사이트의 검색 엔진 최적화(SEO) 업무에도 참여했습니다.', en: 'Also contributed to search engine optimization (SEO) for the company website.' },
     projects: [
       {
         title: { ko: '자체 인프라에서 약 3초 지연의 실시간 영상 스트리밍', en: 'Built a self-hosted live video pipeline with about three seconds of latency' },
@@ -202,6 +205,7 @@ export const experience: readonly Experience[] = [
   },
   {
     organization: '나루메이트 · Naru Mate',
+    website: 'http://naru-mate.com/',
     period: { ko: '2026.06 ~ 현재', en: 'Jun 2026 ~ present' },
     role: { ko: '기술 자문', en: 'Technical Advisor' },
     projects: [

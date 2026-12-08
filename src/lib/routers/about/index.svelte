@@ -61,7 +61,13 @@
       {#each experience as entry (entry.organization)}
         <li class="career-entry">
           <div class="experience-heading">
-            <h3>{entry.organization}</h3>
+            <h3>
+              {#if entry.website}
+                <a href={entry.website}>{entry.organization}</a>
+              {:else}
+                {entry.organization}
+              {/if}
+            </h3>
             <span>{entry.period[language]}</span>
           </div>
           <p class="experience-role">{entry.role[language]}</p>
