@@ -170,7 +170,7 @@
                 {project.title[language]}
               {/if}
             </h3>
-            <span class="meta-pill">{project.stack.join(' · ')}</span>
+            <span class="meta-pill">{project.stack.join(' , ')}</span>
           </div>
           <p class="experience-description">{project.description[language]}</p>
           {#if project.highlights}
@@ -194,7 +194,7 @@
         <ul class="experience-projects">
           {#each qualifications as qualification (qualification.date)}
             <li>
-              {qualification.name[language]} · {qualification.issuer} ·
+              {qualification.name[language]} , {qualification.issuer} ,
               <time datetime={qualification.date}>{qualification.date}</time>
             </li>
           {/each}

@@ -34,9 +34,9 @@ function fromRecentProject(slug: string): PortfolioProject {
 
 export const activities: readonly Activity[] = [
   {
-    name: { ko: 'VCAP · Butterfly Dream Lab', en: 'VCAP · Butterfly Dream Lab' },
-    period: { ko: '2023.02–현재', en: 'Feb 2023–present' },
-    role: { ko: '백엔드·플랫폼 개발 기여', en: 'Backend / Platform Contributor' },
+    name: { ko: 'VCAP / Butterfly Dream Lab', en: 'VCAP / Butterfly Dream Lab' },
+    period: { ko: '2023.02-현재', en: 'Feb 2023-present' },
+    role: { ko: '백엔드,플랫폼 개발 기여', en: 'Backend / Platform Contributor' },
     description: { ko: 'VRChat 월드와 웹 서비스를 연결하는 프로젝트에서 일본 팀과 원격으로 협업하고 기술 소통과 조율에 참여합니다.', en: 'Collaborates remotely with a Japan-based team on infrastructure connecting VRChat worlds with web services.' },
     url: 'https://butterflydreamlab.com/',
     highlights: [
@@ -65,7 +65,7 @@ export const portfolioProjects: readonly PortfolioProject[] = [
   fromRecentProject('l2s1'),
   {
     id: 'skid-point',
-    title: { ko: 'skid-point · 자체 호스팅 소셜 서버', en: 'skid-point · Self-hosted social server' },
+    title: { ko: 'skid-point , 자체 호스팅 소셜 서버', en: 'skid-point , Self-hosted social server' },
     stack: ['Rust', 'Keycloak', 'WebRTC', 'Cloudflare Tunnel'],
     description: { ko: '계정과 권한을 조직이 직접 관리할 수 있도록 Keycloak 인증을 사용하는 Rust 서버를 개발 중입니다. Fediverse 연동, WebRTC 연결 처리, 파일 전송을 다루며 외부 연결에는 Cloudflare Tunnel을 사용합니다.', en: 'Building a Rust server with Keycloak so organizations can manage their own accounts and permissions. The project covers Fediverse integration, WebRTC connection handling, and file transfer, with Cloudflare Tunnel for external access.' },
   },
@@ -73,8 +73,8 @@ export const portfolioProjects: readonly PortfolioProject[] = [
 ]
 
 export const technicalStack = [
-  { label: { ko: '인프라·데이터', en: 'Infrastructure and data' }, tools: ['AWS', 'Terraform', 'Kubernetes', 'PostgreSQL', 'Redis', 'Azure'] },
-  { label: { ko: '언어·프레임워크', en: 'Languages and frameworks' }, tools: ['TypeScript', 'Rust', 'Python', 'C#', 'Unity'] },
-  { label: { ko: '배포·관측', en: 'Delivery and observability' }, tools: ['GitHub Actions', 'CodeDeploy', 'Datadog', 'Tailscale'] },
-  { label: { ko: 'AI·개발 도구', en: 'AI and developer tools' }, tools: ['Claude Code', 'Codex', 'Antigravity', 'Orca'] },
+  { label: { ko: '인프라,데이터', en: 'Infrastructure and data' }, tools: ['AWS', 'Terraform', 'Kubernetes', 'PostgreSQL', 'Redis', 'Azure'] },
+  { label: { ko: '언어,프레임워크', en: 'Languages and frameworks' }, tools: ['TypeScript', 'Rust', 'Python', 'C#', 'Unity'] },
+  { label: { ko: '배포,관측', en: 'Delivery and observability' }, tools: ['GitHub Actions', 'CodeDeploy', 'Datadog', 'Tailscale'] },
+  { label: { ko: 'AI,개발 도구', en: 'AI and developer tools' }, tools: ['Claude Code', 'Codex', 'Antigravity', 'Orca'] },
 ] as const

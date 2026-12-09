@@ -42,7 +42,7 @@ export const recentProjects: readonly PublishedProject[] = [
     stack: ['Rust', 'llama.cpp', 'GGUF'],
     highlights: [
       { ko: 'JSON 상태와 질문을 입력으로 받아 이진 판단, 보기 선택, 순서형 판정을 수행합니다. 설정한 수락 기준에 미달하면 판단을 유보합니다.', en: 'Takes JSON state and a question, then returns binary, choice, or ordinal decisions. It abstains when the configured acceptance policy is not met.' },
-      { ko: 'Rust 라이브러리와 CLI를 제공하고, Python·TypeScript·C++에서 사용할 수 있도록 SDK를 공개했습니다.', en: 'Provides a Rust library and CLI with public SDKs for Python, TypeScript, and C++.' },
+      { ko: 'Rust 라이브러리와 CLI를 제공하고, Python,TypeScript,C++에서 사용할 수 있도록 SDK를 공개했습니다.', en: 'Provides a Rust library and CLI with public SDKs for Python, TypeScript, and C++.' },
     ],
   },
   {
@@ -101,11 +101,11 @@ type Experience = {
 
 export const experience: readonly Experience[] = [
   {
-    organization: '비바시티 · Vivacity',
+    organization: '비바시티 / Vivacity',
     period: { ko: '2025.05 ~ 현재', en: 'May 2025 ~ present' },
-    role: { ko: '플랫폼·인프라 엔지니어', en: 'Platform / Infrastructure Engineer' },
+    role: { ko: '플랫폼,인프라 엔지니어', en: 'Platform / Infrastructure Engineer' },
     summary: {
-      ko: '게임 커뮤니티 분석 SaaS Diimsum의 첫 고객을 확보하고 여러 PoC를 진행했습니다. 제품 백엔드, 사내 업무 도구와 AI 에이전트 공용 데이터 플랫폼, AWS·Azure 배포·운영 인프라를 구축하고 운영했습니다.',
+      ko: '게임 커뮤니티 분석 SaaS Diimsum의 첫 고객을 확보하고 여러 PoC를 진행했습니다. 제품 백엔드, 사내 업무 도구와 AI 에이전트 공용 데이터 플랫폼, AWS,Azure 배포,운영 인프라를 구축하고 운영했습니다.',
       en: 'Secured Diimsum’s first customer and ran multiple proofs of concept for the game community analytics SaaS. Built and operated the product backend, a shared data platform for internal tools and AI agents, and deployment and operations infrastructure across AWS and Azure.',
     },
     projectGroups: [
@@ -119,7 +119,7 @@ export const experience: readonly Experience[] = [
         ],
       },
       {
-        heading: { ko: '성능·데이터베이스', en: 'Performance and databases' },
+        heading: { ko: '성능,데이터베이스', en: 'Performance and databases' },
         achievements: [
           {
             title: { ko: 'PostgreSQL 키워드 대시보드 쿼리 11.9초 → 0.3초', en: 'Cut a PostgreSQL keyword dashboard query from 11.9s to 0.3s' },
@@ -127,7 +127,7 @@ export const experience: readonly Experience[] = [
           },
           {
             title: { ko: '하위호환 PostgreSQL 마이그레이션 및 ECS 배포 장애 해결', en: 'Made a PostgreSQL migration backward-compatible and fixed an ECS deployment failure' },
-            detail: { ko: '댓글 수 필드를 이전하면서 구·신 버전의 공존을 위해 이중 쓰기와 하위호환 읽기를 설계했습니다. 최대 약 130만 행을 5,000행씩 처리하는 백필을 구현하고, 10분을 넘긴 ECS 마이그레이션이 실패로 판정되는 문제를 수정했습니다.', en: 'Designed dual writes and backward-compatible reads so old and new versions could coexist during a comment-count migration. Implemented a backfill for up to roughly 1.3 million rows in batches of 5,000 and fixed ECS deployments falsely marking migrations over ten minutes as failures.' },
+            detail: { ko: '댓글 수 필드를 이전하면서 구,신 버전의 공존을 위해 이중 쓰기와 하위호환 읽기를 설계했습니다. 최대 약 130만 행을 5,000행씩 처리하는 백필을 구현하고, 10분을 넘긴 ECS 마이그레이션이 실패로 판정되는 문제를 수정했습니다.', en: 'Designed dual writes and backward-compatible reads so old and new versions could coexist during a comment-count migration. Implemented a backfill for up to roughly 1.3 million rows in batches of 5,000 and fixed ECS deployments falsely marking migrations over ten minutes as failures.' },
           },
           {
             title: { ko: 'API 평균 응답 19초 → 35ms, 5xx 오류 48,000건 → 0건', en: 'Reduced average API response from 19s to 35ms and 5xx errors from 48,000 to zero in the measured period' },
@@ -136,11 +136,11 @@ export const experience: readonly Experience[] = [
         ],
       },
       {
-        heading: { ko: '클라우드 인프라·배포 자동화', en: 'Cloud infrastructure and deployment automation' },
+        heading: { ko: '클라우드 인프라,배포 자동화', en: 'Cloud infrastructure and deployment automation' },
         achievements: [
           {
-            title: { ko: 'Terraform·ECS 운영 자동화 및 RDS 복구 훈련', en: 'Automated AWS operations with Terraform and ECS and ran an RDS recovery drill' },
-            detail: { ko: 'ECS/Fargate 전환과 Terraform·GitHub Actions·CodeDeploy 도입으로 수동 배포·환경 관리 시간은 약 50%, 월 인프라 비용은 약 33% 줄어든 것으로 추정했습니다. Deep Dive 장애 대응 사례는 약 3시간 → 1시간으로 단축했습니다. RDS 훈련에서 복원 가능 시점 지연 6분 31초, 복원·데이터 검증 22분 46초를 측정했습니다.', en: 'Moved workloads to ECS/Fargate and introduced Terraform, GitHub Actions, and CodeDeploy. Operational estimates showed about 50% less manual deployment and environment management time and 33% lower monthly infrastructure costs. One Deep Dive incident response went from about three hours to one. An RDS drill measured 6m 31s of lag in the latest restorable point and 22m 46s for restoration and data validation.' },
+            title: { ko: 'Terraform,ECS 운영 자동화 및 RDS 복구 훈련', en: 'Automated AWS operations with Terraform and ECS and ran an RDS recovery drill' },
+            detail: { ko: 'ECS/Fargate 전환과 Terraform,GitHub Actions,CodeDeploy 도입으로 수동 배포,환경 관리 시간은 약 50%, 월 인프라 비용은 약 33% 줄어든 것으로 추정했습니다. Deep Dive 장애 대응 사례는 약 3시간 → 1시간으로 단축했습니다. RDS 훈련에서 복원 가능 시점 지연 6분 31초, 복원,데이터 검증 22분 46초를 측정했습니다.', en: 'Moved workloads to ECS/Fargate and introduced Terraform, GitHub Actions, and CodeDeploy. Operational estimates showed about 50% less manual deployment and environment management time and 33% lower monthly infrastructure costs. One Deep Dive incident response went from about three hours to one. An RDS drill measured 6m 31s of lag in the latest restorable point and 22m 46s for restoration and data validation.' },
           },
           {
             title: { ko: '운영 DB 스키마 이력 7건 정합화 및 안전한 롤아웃', en: 'Reconciled seven production schema changes and gated application rollout on migration success' },
@@ -153,36 +153,36 @@ export const experience: readonly Experience[] = [
         ],
       },
       {
-        heading: { ko: '보안·AI 데이터 플랫폼·고객 연동', en: 'Security, AI data platform, and customer integrations' },
+        heading: { ko: '보안,AI 데이터 플랫폼,고객 연동', en: 'Security, AI data platform, and customer integrations' },
         achievements: [
           {
-            title: { ko: 'IAM 사용자 폐기 및 역할·SSO 기반 접근 전환', en: 'Replaced legacy IAM users with roles and SSO' },
+            title: { ko: 'IAM 사용자 폐기 및 역할,SSO 기반 접근 전환', en: 'Replaced legacy IAM users with roles and SSO' },
             detail: { ko: '담당 환경에서 기존 IAM 사용자를 폐기하고, EC2에는 IAM 역할을, 사용자 접근에는 AWS IAM Identity Center(SSO)를 적용했습니다. IAM 구성은 Terraform으로 관리하고 개발 환경 접근에 Tailscale을 도입했습니다.', en: 'Retired legacy IAM users in the environment I managed. Moved EC2 access to IAM roles and user access to AWS IAM Identity Center (SSO). Managed IAM configuration in Terraform and introduced Tailscale for development access.' },
           },
           {
             title: { ko: 'SOC 2 Type I 대응 KV → PostgreSQL 이전 리허설: 359행 차이 0건', en: 'Rehearsed a KV-to-PostgreSQL migration for SOC 2 Type I readiness: zero differences across 359 rows' },
-            detail: { ko: '할 일·회고·리뷰를 통째로 덮어쓰던 KV 구조를 항목 단위 API와 PostgreSQL 테이블로 재설계해 사내 웹 도구와 MCP AI 에이전트가 데이터를 공유하도록 했습니다. 운영에서 추출한 359행으로 백필을 리허설하고, 원래 KV 형식으로 역변환한 결과를 원본과 비교해 차이 0건을 확인했습니다.', en: 'Redesigned whole-document KV storage for tasks, retrospectives, and reviews as item-level APIs and PostgreSQL tables shared by internal web tools and MCP AI agents. Rehearsed the backfill with 359 rows extracted from production, reconstructed the original KV format, and found zero differences.' },
+            detail: { ko: '할 일,회고,리뷰를 통째로 덮어쓰던 KV 구조를 항목 단위 API와 PostgreSQL 테이블로 재설계해 사내 웹 도구와 MCP AI 에이전트가 데이터를 공유하도록 했습니다. 운영에서 추출한 359행으로 백필을 리허설하고, 원래 KV 형식으로 역변환한 결과를 원본과 비교해 차이 0건을 확인했습니다.', en: 'Redesigned whole-document KV storage for tasks, retrospectives, and reviews as item-level APIs and PostgreSQL tables shared by internal web tools and MCP AI agents. Rehearsed the backfill with 359 rows extracted from production, reconstructed the original KV format, and found zero differences.' },
           },
           {
             title: { ko: 'Deep Dive 자연어 SQL에 권한 제한을 적용하고 커뮤니티 지표 통합', en: 'Scoped Deep Dive’s natural-language SQL by permission and unified community metrics' },
-            detail: { ko: 'pgvector 기반 RAG와 자연어→SQL을 구현하고, 실행 전 SQL 구조 검사와 PostgreSQL 행 수준 보안(RLS)으로 조회 범위를 제한했습니다. 추천·비추천·조회수를 공통 필드로 맞추고, 기존 값 보강과 읽기 권한 보존을 테스트했습니다.', en: 'Implemented pgvector-backed RAG and natural-language SQL with pre-execution SQL structure checks and PostgreSQL row-level security. Normalized upvotes, downvotes, and views and tested backfilling existing values and preserving read permissions.' },
+            detail: { ko: 'pgvector 기반 RAG와 자연어→SQL을 구현하고, 실행 전 SQL 구조 검사와 PostgreSQL 행 수준 보안(RLS)으로 조회 범위를 제한했습니다. 추천,비추천,조회수를 공통 필드로 맞추고, 기존 값 보강과 읽기 권한 보존을 테스트했습니다.', en: 'Implemented pgvector-backed RAG and natural-language SQL with pre-execution SQL structure checks and PostgreSQL row-level security. Normalized upvotes, downvotes, and views and tested backfilling existing values and preserving read permissions.' },
           },
         ],
       },
     ],
   },
   {
-    organization: '나노인터렉티브 · Nano Interactive',
+    organization: '나노인터렉티브 / Nano Interactive',
     period: { ko: '2022.04 ~ 2025.04', en: 'Apr 2022 ~ Apr 2025' },
-    role: { ko: '게임·풀스택 엔지니어', en: 'Game / Full-stack Engineer' },
+    role: { ko: '게임,풀스택 엔지니어', en: 'Game / Full-stack Engineer' },
     projects: [
       {
         title: { ko: '동일 부하에서 전투 처리 성능 약 5배 향상', en: 'Improved combat processing performance by about 5× under the same load' },
-        detail: { ko: '동시 요청 시 PHP·PostgreSQL 동기 처리 구간에서 지연이 누적되는 원인을 분석하고 Node.js·Redis 기반으로 전환했습니다. 전투 결과는 서버에서 검증하도록 구현했습니다.', en: 'Traced latency under concurrent requests to synchronous PHP/PostgreSQL processing and moved the workload to Node.js and Redis. Implemented server-side validation of combat results.' },
+        detail: { ko: '동시 요청 시 PHP,PostgreSQL 동기 처리 구간에서 지연이 누적되는 원인을 분석하고 Node.js,Redis 기반으로 전환했습니다. 전투 결과는 서버에서 검증하도록 구현했습니다.', en: 'Traced latency under concurrent requests to synchronous PHP/PostgreSQL processing and moved the workload to Node.js and Redis. Implemented server-side validation of combat results.' },
       },
       {
         title: { ko: 'ConquerX2 채팅과 운영 도구 개선', en: 'Improved ConquerX2 chat and live operations tools' },
-        detail: { ko: 'ConquerX2와 Crypto Conquer의 개발·운영에 참여했습니다. ConquerX2의 채팅 구조를 재설계하고, 운영팀이 문의 대응과 밸런스 조정에 필요한 데이터를 직접 조회할 수 있는 관리 도구를 개발했습니다.', en: 'Contributed to development and operations for ConquerX2 and Crypto Conquer. Redesigned ConquerX2 chat and built admin tools that let the operations team retrieve data for player support and balance changes.' },
+        detail: { ko: 'ConquerX2와 Crypto Conquer의 개발,운영에 참여했습니다. ConquerX2의 채팅 구조를 재설계하고, 운영팀이 문의 대응과 밸런스 조정에 필요한 데이터를 직접 조회할 수 있는 관리 도구를 개발했습니다.', en: 'Contributed to development and operations for ConquerX2 and Crypto Conquer. Redesigned ConquerX2 chat and built admin tools that let the operations team retrieve data for player support and balance changes.' },
       },
       {
         title: { ko: 'Unity 클라이언트 마이그레이션과 모바일 RTS 개발', en: 'Migrated the Unity client and developed a mobile RTS' },
@@ -191,10 +191,10 @@ export const experience: readonly Experience[] = [
     ],
   },
   {
-    organization: '힐버트로보틱스 · Hilbert Robotics',
+    organization: '힐버트로보틱스 / Hilbert Robotics',
     website: 'https://hilbert-robotics.com/',
     period: { ko: '2024 ~ 현재', en: '2024 ~ present' },
-    role: { ko: '등기감사 · 기술 자문 및 개발 기여', en: 'Statutory Auditor · Technical Advisor and Contributor' },
+    role: { ko: '등기감사 , 기술 자문 및 개발 기여', en: 'Statutory Auditor , Technical Advisor and Contributor' },
     summary: { ko: '회사 웹사이트의 검색 엔진 최적화(SEO) 업무에도 참여했습니다.', en: 'Also contributed to search engine optimization (SEO) for the company website.' },
     projects: [
       {
@@ -204,13 +204,13 @@ export const experience: readonly Experience[] = [
     ],
   },
   {
-    organization: '나루메이트 · Naru Mate',
+    organization: '나루메이트 / Naru Mate',
     website: 'http://naru-mate.com/',
     period: { ko: '2026.06 ~ 현재', en: 'Jun 2026 ~ present' },
     role: { ko: '기술 자문', en: 'Technical Advisor' },
     projects: [
       {
-        title: { ko: '초기 서버·배포·도메인 구조 설계', en: 'Designed the initial hosting, deployment, and domain setup' },
+        title: { ko: '초기 서버,배포,도메인 구조 설계', en: 'Designed the initial hosting, deployment, and domain setup' },
         detail: { ko: '외국인 유학생과 장기 체류자의 한국 정착을 돕는 웹 플랫폼에서 AWS Elastic Beanstalk, Cloudflare DNS, CI를 기반으로 초기 인프라를 설계했습니다.', en: 'Designed the initial infrastructure with AWS Elastic Beanstalk, Cloudflare DNS, and CI for a platform helping international students and long-term residents settle in Korea.' },
       },
       {

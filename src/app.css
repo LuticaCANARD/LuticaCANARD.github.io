@@ -1604,7 +1604,7 @@ main {
   }
 
   .portfolio-stack .stack li+li::before {
-    content: " · ";
+    content: " , ";
     color: var(--ink-subtle);
   }
 

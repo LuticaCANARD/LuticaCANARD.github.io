@@ -102,7 +102,7 @@
 
 <svelte:window onhashchange={navigate} />
 <svelte:head>
-  <title>{title ? title + ' · Lutica Lab' : 'Lutica Lab'}</title>
+  <title>{title ? title + ' / Lutica Lab' : 'Lutica Lab'}</title>
 </svelte:head>
 
 <PixelField {dark} />
