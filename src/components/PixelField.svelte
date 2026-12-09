@@ -70,82 +70,86 @@
 
       vec2 toHex = hexCenter - u_pointer;
       float dist = length(toHex);
-      float radius = 300.0 * u_dpr;
-      float prox = exp(-(dist * dist) / (radius * radius * 0.52));
+      float radius = 210.0 * u_dpr;
+      float prox = exp(-(dist * dist) / (radius * radius * 0.48));
 
       float speed = length(u_vel);
-      float wavePhase = dist / (19.0 * u_dpr) - u_time * 3.3;
+      float wavePhase = dist / (17.0 * u_dpr) - u_time * 3.2;
       float wave = 0.5 + 0.5 * sin(wavePhase);
 
-      // Expanding radial sonar pulse
-      float pulseDist = mod(u_time * 145.0 * u_dpr, radius * 1.65);
-      float ring = exp(-pow((dist - pulseDist) / (24.0 * u_dpr), 2.0)) * 0.52;
+      // Compact radial sonar pulse that fades out cleanly near the edge
+      float pulseMax = radius * 1.45;
+      float pulseDist = mod(u_time * 125.0 * u_dpr, pulseMax);
+      float pulseFade = 1.0 - smoothstep(radius * 0.78, pulseMax, dist);
+      float ring = exp(-pow((dist - pulseDist) / (20.0 * u_dpr), 2.0)) * 0.44 * pulseFade;
 
       float seed = hash21(axial);
       float tick = floor(u_time * (2.6 + seed * 3.8));
-      float flicker = step(0.86, hash21(axial + vec2(tick * 0.19, tick * 0.37)));
+      float flicker = step(0.87, hash21(axial + vec2(tick * 0.19, tick * 0.37)));
 
-      // 6-way hexagonal axial reticle through pointer cell
+      // Compact 6-way hexagonal axial reticle through pointer cell
       vec4 phc = hexCoords(u_pointer / s);
       vec2 pAxial = toAxial(phc.zw);
       float onQ = 1.0 - step(0.5, abs(axial.x - pAxial.x));
       float onR = 1.0 - step(0.5, abs(axial.y - pAxial.y));
       float onS = 1.0 - step(0.5, abs((axial.x + axial.y) - (pAxial.x + pAxial.y)));
       float onAxis = max(onQ, max(onR, onS));
-      float axisFade = exp(-dist / (370.0 * u_dpr)) * onAxis * u_active;
+      float axisFade = exp(-dist / (225.0 * u_dpr)) * onAxis * u_active;
 
       // Micro-displacement of inner hex tile around pointer
       vec2 dir = dist > 0.001 ? toHex / dist : vec2(0.0);
-      float dispMag = prox * (0.12 * sin(wavePhase) + min(speed * 0.0022, 0.13));
+      float dispMag = prox * (0.11 * sin(wavePhase) + min(speed * 0.002, 0.12));
       float shiftedD = hexDist(gv - dir * dispMag);
       float baseD = hexDist(gv);
 
       // Crisp anti-aliased inner hexagon fill
       float aa = 1.2 / s;
-      float idleRadius = 0.22 + 0.05 * sin(u_time * 1.05 + seed * 6.2831);
+      float idleRadius = 0.21 + 0.045 * sin(u_time * 1.05 + seed * 6.2831);
       float fillRadius = clamp(
-        idleRadius + prox * (0.19 + 0.06 * wave) + ring * 0.08 + axisFade * 0.06,
+        idleRadius + prox * (0.19 + 0.055 * wave) + ring * 0.08 + axisFade * 0.055,
         0.14,
-        0.445
+        0.44
       );
       float inHex = 1.0 - smoothstep(fillRadius - aa, fillRadius + aa, shiftedD);
 
       // Crisp honeycomb wireframe border around active zone
       float edgeDist = 0.5 - baseD;
-      float wire = (1.0 - smoothstep(0.0, aa * 1.35, edgeDist)) * (0.08 + prox * 0.32 + ring * 0.24 + axisFade * 0.18);
+      float wire = (1.0 - smoothstep(0.0, aa * 1.3, edgeDist)) * (0.07 + prox * 0.28 + ring * 0.22 + axisFade * 0.15);
 
       // Subtle optical tile bevel shading
-      float bevel = 0.88 + 0.22 * (1.0 - clamp(shiftedD * 2.0, 0.0, 1.0));
+      float bevel = 0.90 + 0.18 * (1.0 - clamp(shiftedD * 2.0, 0.0, 1.0));
 
       float energy = clamp(
-        (0.05
-        + prox * (0.58 + 0.26 * wave)
-        + ring * 0.46
-        + axisFade * 0.30
-        + flicker * (0.06 + prox * 0.26)) * bevel,
+        (0.04
+        + prox * (0.58 + 0.24 * wave)
+        + ring * 0.44
+        + axisFade * 0.28
+        + flicker * (0.05 + prox * 0.22)) * bevel,
         0.0,
         1.0
       );
 
-      // Dark mode: Prussian obsidian -> luminous cyan honeycomb
+      // Dark mode: luminance-capped cobalt/cyan so light & accent text stays high-contrast
       vec3 darkBg = vec3(0.022, 0.036, 0.058);
-      vec3 darkDim = vec3(0.062, 0.148, 0.240);
-      vec3 darkMid = vec3(0.155, 0.505, 0.825);
-      vec3 darkHot = vec3(0.560, 0.860, 1.000);
+      vec3 darkDim = vec3(0.048, 0.112, 0.185);
+      vec3 darkMid = vec3(0.082, 0.285, 0.490);
+      vec3 darkHot = vec3(0.155, 0.455, 0.710);
+      vec3 darkWire = vec3(0.220, 0.575, 0.860);
       vec3 darkHex = mix(darkDim, darkMid, smoothstep(0.08, 0.58, energy));
-      darkHex = mix(darkHex, darkHot, smoothstep(0.66, 0.98, energy));
-      vec3 darkCol = mix(darkBg, darkHex, inHex * (0.19 + energy * 0.54));
-      darkCol += darkMid * wire * 0.62;
+      darkHex = mix(darkHex, darkHot, smoothstep(0.65, 0.98, energy));
+      vec3 darkCol = mix(darkBg, darkHex, inHex * (0.18 + energy * 0.46));
+      darkCol += darkWire * wire * 0.40;
 
-      // Light mode: technical blueprint -> crisp Prussian honeycomb
-      vec3 lightBg = vec3(0.955, 0.969, 0.985);
-      vec3 lightDim = vec3(0.815, 0.875, 0.935);
-      vec3 lightMid = vec3(0.095, 0.395, 0.640);
-      vec3 lightHot = vec3(0.000, 0.250, 0.455);
-      vec3 lightHex = mix(lightDim, lightMid, smoothstep(0.12, 0.62, energy));
-      lightHex = mix(lightHex, lightHot, smoothstep(0.68, 0.98, energy));
-      vec3 lightCol = mix(lightBg, lightHex, inHex * (0.11 + energy * 0.30));
-      lightCol = mix(lightCol, lightMid, wire * 0.34);
+      // Light mode: airy high-luminance ice-blue so dark & Prussian text stays crisp
+      vec3 lightBg = vec3(0.958, 0.972, 0.988);
+      vec3 lightDim = vec3(0.878, 0.918, 0.958);
+      vec3 lightMid = vec3(0.640, 0.800, 0.920);
+      vec3 lightHot = vec3(0.455, 0.695, 0.875);
+      vec3 lightWire = vec3(0.510, 0.725, 0.885);
+      vec3 lightHex = mix(lightDim, lightMid, smoothstep(0.10, 0.60, energy));
+      lightHex = mix(lightHex, lightHot, smoothstep(0.66, 0.98, energy));
+      vec3 lightCol = mix(lightBg, lightHex, inHex * (0.16 + energy * 0.36));
+      lightCol = mix(lightCol, lightWire, wire * 0.30);
 
       vec3 col = mix(lightCol, darkCol, u_dark);
       gl_FragColor = vec4(col, 1.0);

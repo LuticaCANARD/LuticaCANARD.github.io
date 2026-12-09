@@ -14,16 +14,17 @@
 
   --prussian-blue: #003153;
   --background: #f4f7fb;
-  --surface: rgba(255, 255, 255, 0.86);
-  --surface-solid: rgba(255, 255, 255, 0.94);
+  --surface: rgba(255, 255, 255, 0.89);
+  --surface-solid: rgba(255, 255, 255, 0.96);
   --surface-subtle: rgba(0, 68, 115, 0.06);
-  --header-bg: rgba(244, 247, 251, 0.8);
-  --ink: #0a121d;
-  --ink-muted: #405268;
-  --ink-subtle: #60748d;
+  --header-bg: rgba(244, 247, 251, 0.84);
+  --ink: #08111c;
+  --ink-muted: #32445a;
+  --ink-subtle: #556a82;
+  --text-halo: rgba(244, 247, 251, 0.94);
   --border: rgba(0, 56, 98, 0.16);
   --border-strong: rgba(0, 71, 122, 0.45);
-  --accent: #00477a;
+  --accent: #003e6e;
   --accent-bright: #0a6eb8;
   --accent-soft: rgba(0, 71, 122, 0.09);
   --accent-glow: rgba(0, 102, 178, 0.22);
@@ -41,17 +42,18 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --background: #060a10;
-  --surface: rgba(8, 15, 25, 0.85);
-  --surface-solid: rgba(12, 22, 35, 0.92);
+  --surface: rgba(7, 13, 22, 0.88);
+  --surface-solid: rgba(11, 20, 32, 0.95);
   --surface-subtle: rgba(96, 184, 255, 0.08);
-  --header-bg: rgba(6, 10, 16, 0.78);
-  --ink: #ecf3fb;
-  --ink-muted: #92a7bf;
-  --ink-subtle: #657b96;
+  --header-bg: rgba(6, 10, 16, 0.82);
+  --ink: #f1f6fc;
+  --ink-muted: #afc2d8;
+  --ink-subtle: #7890ab;
+  --text-halo: rgba(6, 10, 16, 0.92);
   --border: rgba(96, 184, 255, 0.18);
   --border-strong: rgba(110, 198, 255, 0.55);
-  --accent: #68c2ff;
-  --accent-bright: #9ad8ff;
+  --accent: #7ecbff;
+  --accent-bright: #a8deff;
   --accent-soft: rgba(104, 194, 255, 0.13);
   --accent-glow: rgba(66, 176, 255, 0.34);
   --button: #68c2ff;
@@ -95,6 +97,10 @@ body {
   display: block;
   pointer-events: none;
   z-index: 0;
+}
+
+:is(.hero h1, .intro, .page-title, .page-lead, .section-heading h2, .section-heading > a, .portfolio .portfolio-heading) {
+  text-shadow: 0 0 18px var(--text-halo), 0 0 6px var(--text-halo);
 }
 
 a {
@@ -1467,6 +1473,10 @@ main {
 
   .pixel-field {
     display: none !important;
+  }
+
+  .portfolio * {
+    text-shadow: none !important;
   }
 
   #app:has(.portfolio) {
