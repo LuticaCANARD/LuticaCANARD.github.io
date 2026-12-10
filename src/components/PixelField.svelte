@@ -403,15 +403,40 @@
           resize()
           window.addEventListener('resize', resize, { passive: true })
 
+          const idleWaypoints: readonly [number, number][] = [
+            [0.68, 0.34],
+            [0.30, 0.42],
+            [0.72, 0.64],
+            [0.36, 0.26],
+            [0.64, 0.72],
+            [0.26, 0.62],
+          ]
+          const dwellSec = 3.6
+          const travelSec = 0.42
+          const cycleSec = dwellSec + travelSec
+
           const start = performance.now()
+          let lastNow = start
           const render = (now: number) => {
             if (!hidden) {
+              const dt = Math.min(Math.max((now - lastNow) * 0.001, 0.001), 0.05)
+              lastNow = now
               const t = reduced ? 1.2 : (now - start) * 0.001
 
               if (!hasMoved && !reduced) {
-                const nextX = width * (0.58 + 0.16 * Math.cos(t * 0.35))
-                const nextY = height * (0.36 + 0.12 * Math.sin(t * 0.48))
-                updateMoveDir(nextX - targetX, nextY - targetY, 0.2)
+                const seg = Math.floor(t / cycleSec)
+                const localT = t - seg * cycleSec
+                const from = idleWaypoints[seg % idleWaypoints.length]
+                const to = idleWaypoints[(seg + 1) % idleWaypoints.length]
+                let nextX = width * from[0]
+                let nextY = height * from[1]
+                if (localT > dwellSec) {
+                  const u = Math.min((localT - dwellSec) / travelSec, 1)
+                  const ease = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2
+                  nextX = width * (from[0] + (to[0] - from[0]) * ease)
+                  nextY = height * (from[1] + (to[1] - from[1]) * ease)
+                  updateMoveDir(nextX - targetX, nextY - targetY, 0.45)
+                }
                 targetX = nextX
                 targetY = nextY
                 lastInputX = nextX
@@ -420,11 +445,12 @@
 
               const prevX = pointerX
               const prevY = pointerY
-              pointerX += (targetX - pointerX) * (reduced ? 1 : 0.12)
-              pointerY += (targetY - pointerY) * (reduced ? 1 : 0.12)
-              velX = (pointerX - prevX) * 16
-              velY = (pointerY - prevY) * 16
-              recentMotion *= 0.94
+              const follow = reduced ? 1 : 1 - Math.exp(-18 * dt)
+              pointerX += (targetX - pointerX) * follow
+              pointerY += (targetY - pointerY) * follow
+              velX = ((pointerX - prevX) / dt) * 0.26
+              velY = ((pointerY - prevY) / dt) * 0.26
+              recentMotion *= Math.pow(0.94, dt * 60)
 
               const clickAge = clickStart >= 0 && !reduced ? (now - clickStart) * 0.001 : -1
 
