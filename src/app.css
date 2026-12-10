@@ -17,7 +17,7 @@
   --surface: rgba(255, 255, 255, 0.89);
   --surface-solid: rgba(255, 255, 255, 0.96);
   --surface-subtle: rgba(0, 68, 115, 0.06);
-  --header-bg: rgba(244, 247, 251, 0.84);
+  --header-bg: #f4f7fb;
   --ink: #08111c;
   --ink-muted: #32445a;
   --ink-subtle: #556a82;
@@ -45,7 +45,7 @@
   --surface: rgba(7, 13, 22, 0.88);
   --surface-solid: rgba(11, 20, 32, 0.95);
   --surface-subtle: rgba(96, 184, 255, 0.08);
-  --header-bg: rgba(6, 10, 16, 0.82);
+  --header-bg: #060a10;
   --ink: #f1f6fc;
   --ink-muted: #afc2d8;
   --ink-subtle: #7890ab;
@@ -167,8 +167,6 @@ main:focus {
   top: 0;
   z-index: 20;
   background: var(--header-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -247,7 +245,7 @@ nav a[aria-current] {
   gap: .4rem;
 }
 
-.settings button {
+.settings :is(button, .lang-toggle) {
   min-width: 36px;
   height: 36px;
   padding: 0 .68rem;
@@ -260,11 +258,12 @@ nav a[aria-current] {
   font-size: .76rem;
   font-weight: 600;
   letter-spacing: .04em;
+  text-decoration: none;
   color: var(--ink-muted);
   transition: border-color .16s ease, color .16s ease, background-color .16s ease;
 }
 
-.settings button:hover,
+.settings :is(button, .lang-toggle):hover,
 .filters button:hover {
   border-color: var(--accent);
   color: var(--accent);

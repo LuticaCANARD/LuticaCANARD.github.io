@@ -1,11 +1,14 @@
 <script lang="ts">
-  import { contacts } from '../../content'
+  import { contacts, type Language } from '../../content'
+  import { pageHref } from '../../routes'
+
+  let { language }: { language: Language } = $props()
 </script>
 
 <footer class="site-footer">
   <div class="shell footer-inner">
     <div class="footer-brand">
-      <a class="brand" href="#/">Lutica Lab</a>
+      <a class="brand" href={pageHref('/', language)}>Lutica Lab</a>
       <span class="footer-meta">Product / Platform Engineer</span>
     </div>
     <div class="footer-links">

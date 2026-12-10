@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pageHref } from '../../../../routes'
   import type { Copy } from '../../../../locale'
   import type { Language } from '../../../../content'
   import type { recentProjects } from '../../../../content'
@@ -15,7 +16,7 @@
 </script>
 
 <div class="reading">
-  <a class="back-link" href="#/projects">← {t.nav.projects}</a>
+  <a class="back-link" href={pageHref('/projects', language)}>← {t.nav.projects}</a>
   <article class="detail-card">
     <p class="label detail-label">{project.type[language]}</p>
     <h1 class="page-title">{project.title}</h1>

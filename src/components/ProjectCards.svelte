@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pageHref } from '../routes'
   import type { Language, Project } from '../content'
 
   let {
@@ -15,7 +16,7 @@
 <div class="project-grid">
   {#each projects as project (project.slug)}
     <article class="project-card">
-      <a href={'#/projects/' + project.slug}>
+      <a href={pageHref('/projects/' + project.slug, language)}>
         <div class="card-top">
           <span class="label">{project.type[language]}</span>
           <span aria-hidden="true" class="arrow">↗</span>

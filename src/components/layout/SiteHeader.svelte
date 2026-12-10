@@ -1,29 +1,30 @@
 <script lang="ts">
+  import { pageHref } from '../../routes'
+  import type { Language } from '../../content'
   import type { Copy } from '../../locale'
 
-  let { t, base, nav, section, path, english, dark, toggleLanguage, toggleTheme }: {
+  let { t, base, nav, section, path, language, dark, toggleTheme }: {
     t: Copy
     base: string
     nav: readonly (keyof Copy['nav'])[]
     section: keyof Copy['nav'] | undefined
     path: string
-    english: boolean
+    language: Language
     dark: boolean
-    toggleLanguage: () => void
     toggleTheme: () => void
   } = $props()
 </script>
 
 <header class="site-header">
   <div class="shell header-inner">
-    <a class="brand" href="#/" aria-label="Lutica Lab">
+    <a class="brand" href={pageHref('/', language)} aria-label="Lutica Lab">
       <img src={base + 'img/brand.webp'} width="34" height="34" alt="" />
       <span>Lutica Lab</span>
     </a>
     <nav aria-label={t.navigation}>
       {#each nav as item (item)}
         <a
-          href={'#/' + item}
+          href={pageHref('/' + item, language)}
           aria-current={section === item
             ? path === '/' + item
               ? 'page'
@@ -35,15 +36,14 @@
       {/each}
     </nav>
     <div class="settings">
-      <button
-        type="button"
+      <a
         class="lang-toggle"
-        onclick={toggleLanguage}
-        lang={english ? 'ko' : 'en'}
-        aria-label={english ? '한국어로 보기' : 'Read in English'}
+        href={pageHref(path === '/404.html' ? '/' : path, language === 'en' ? 'ko' : 'en')}
+        lang={language === 'en' ? 'ko' : 'en'}
+        aria-label={language === 'en' ? '한국어로 보기' : 'Read in English'}
       >
-        {english ? '한국어' : 'EN'}
-      </button>
+        {language === 'en' ? '한국어' : 'EN'}
+      </a>
       <button
         type="button"
         onclick={toggleTheme}

@@ -25,6 +25,11 @@
     uniform vec2 u_res;
     uniform vec2 u_pointer;
     uniform vec2 u_vel;
+    uniform vec2 u_oppDir;
+    uniform vec2 u_clickPos;
+    uniform vec2 u_clickDir;
+    uniform float u_clickAge;
+    uniform float u_clickPower;
     uniform float u_time;
     uniform float u_dark;
     uniform float u_active;
@@ -58,76 +63,148 @@
       return vec2(q, r);
     }
 
-    void main() {
-      vec2 frag = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y);
+    vec2 axialToCenter(vec2 qr) {
+      return vec2(qr.x + 0.5 * qr.y, qr.y * 0.866025404);
+    }
 
-      // Fine-grained pointy-top hexagonal lattice (16px flat-to-flat)
-      float s = 16.0 * u_dpr;
-      vec4 hc = hexCoords(frag / s);
-      vec2 gv = hc.xy;
-      vec2 hexCenter = hc.zw * s;
-      vec2 axial = toAxial(hc.zw);
+    void evalHexTile(
+      vec2 uv,
+      vec2 axial,
+      vec2 pAxial,
+      float s,
+      float aa,
+      float baseRadius,
+      float velStrength,
+      float speed,
+      float pulseMax,
+      float pulseDist,
+      inout float bestAlpha,
+      inout float bestEnergy
+    ) {
+      vec2 center = axialToCenter(axial);
+      vec2 gv = uv - center;
+      vec2 hexCenter = center * s;
 
       vec2 toHex = hexCenter - u_pointer;
       float dist = length(toHex);
-      float radius = 210.0 * u_dpr;
-      float prox = exp(-(dist * dist) / (radius * radius * 0.48));
 
-      float speed = length(u_vel);
+      // Anisotropic light envelope scaled by pointer direction & velocity vector
+      float alongPtr = dot(toHex, u_oppDir);
+      float perpPtr = length(toHex - u_oppDir * alongPtr);
+      float alongRadius = alongPtr >= 0.0
+        ? baseRadius * (1.16 + 0.58 * velStrength)
+        : baseRadius * (0.70 - 0.16 * velStrength);
+      float perpRadius = baseRadius * (0.94 - 0.14 * velStrength);
+      float anisoDist = length(vec2(alongPtr / alongRadius, perpPtr / perpRadius));
+      float prox = exp(-(anisoDist * anisoDist) / 0.52);
+
       float wavePhase = dist / (17.0 * u_dpr) - u_time * 3.2;
       float wave = 0.5 + 0.5 * sin(wavePhase);
 
-      // Compact radial sonar pulse that fades out cleanly near the edge
-      float pulseMax = radius * 1.45;
-      float pulseDist = mod(u_time * 125.0 * u_dpr, pulseMax);
-      float pulseFade = 1.0 - smoothstep(radius * 0.78, pulseMax, dist);
-      float ring = exp(-pow((dist - pulseDist) / (20.0 * u_dpr), 2.0)) * 0.44 * pulseFade;
+      float pulseFade = 1.0 - smoothstep(baseRadius * 0.72, pulseMax, dist);
+      float ring = exp(-pow((dist - pulseDist) / (20.0 * u_dpr), 2.0)) * 0.42 * pulseFade;
 
       float seed = hash21(axial);
       float tick = floor(u_time * (2.6 + seed * 3.8));
       float flicker = step(0.87, hash21(axial + vec2(tick * 0.19, tick * 0.37)));
 
-      // Compact 6-way hexagonal axial reticle through pointer cell
-      vec4 phc = hexCoords(u_pointer / s);
-      vec2 pAxial = toAxial(phc.zw);
       float onQ = 1.0 - step(0.5, abs(axial.x - pAxial.x));
       float onR = 1.0 - step(0.5, abs(axial.y - pAxial.y));
       float onS = 1.0 - step(0.5, abs((axial.x + axial.y) - (pAxial.x + pAxial.y)));
       float onAxis = max(onQ, max(onR, onS));
       float axisFade = exp(-dist / (225.0 * u_dpr)) * onAxis * u_active;
 
-      // Micro-displacement of inner hex tile around pointer
-      vec2 dir = dist > 0.001 ? toHex / dist : vec2(0.0);
-      float dispMag = prox * (0.11 * sin(wavePhase) + min(speed * 0.002, 0.12));
-      float shiftedD = hexDist(gv - dir * dispMag);
-      float baseD = hexDist(gv);
+      float clickSurge = 0.0;
+      if (u_clickAge >= 0.0 && u_clickAge < 0.95) {
+        vec2 fromClick = hexCenter - u_clickPos;
+        float along = dot(fromClick, u_clickDir);
+        float perp = length(fromClick - u_clickDir * along);
+        float reachScale = 0.72 + 0.65 * u_clickPower;
+        float waveCenter = u_clickAge * 330.0 * reachScale * u_dpr;
+        float alongMask = smoothstep(-22.0 * u_dpr, 18.0 * u_dpr, along);
+        float coneWidth = (36.0 + 20.0 * u_clickPower) * u_dpr + max(along, 0.0) * (0.42 + 0.18 * u_clickPower);
+        float perpMask = exp(-(perp * perp) / (coneWidth * coneWidth * 0.65));
+        float frontWidth = (34.0 + 18.0 * u_clickPower) * u_dpr;
+        float frontMask = exp(-pow((along - waveCenter) / frontWidth, 2.0));
+        float lifeFade = 1.0 - smoothstep(0.30, 0.95, u_clickAge);
+        clickSurge = alongMask * perpMask * frontMask * lifeFade * (0.72 + 0.45 * u_clickPower);
+      }
 
-      // Crisp anti-aliased inner hexagon fill
-      float aa = 1.2 / s;
+      // Free unclipped displacement across cell boundaries opposite to pointer movement
+      float hoverDisp = prox * (0.09 + 0.06 * wave + min(speed * 0.0028, 0.18));
+      vec2 totalDisp = u_oppDir * hoverDisp + u_clickDir * (clickSurge * 0.34);
+      float shiftedD = hexDist(gv - totalDisp);
+
       float idleRadius = 0.21 + 0.045 * sin(u_time * 1.05 + seed * 6.2831);
       float fillRadius = clamp(
-        idleRadius + prox * (0.19 + 0.055 * wave) + ring * 0.08 + axisFade * 0.055,
+        idleRadius + prox * (0.19 + 0.055 * wave) + ring * 0.08 + axisFade * 0.055 + clickSurge * 0.16,
         0.14,
-        0.44
+        0.45
       );
       float inHex = 1.0 - smoothstep(fillRadius - aa, fillRadius + aa, shiftedD);
+      if (inHex <= 0.001) return;
 
-      // Crisp honeycomb wireframe border around active zone
-      float edgeDist = 0.5 - baseD;
-      float wire = (1.0 - smoothstep(0.0, aa * 1.3, edgeDist)) * (0.07 + prox * 0.28 + ring * 0.22 + axisFade * 0.15);
-
-      // Subtle optical tile bevel shading
       float bevel = 0.90 + 0.18 * (1.0 - clamp(shiftedD * 2.0, 0.0, 1.0));
-
       float energy = clamp(
         (0.04
         + prox * (0.58 + 0.24 * wave)
         + ring * 0.44
         + axisFade * 0.28
+        + clickSurge * 0.62
         + flicker * (0.05 + prox * 0.22)) * bevel,
         0.0,
         1.0
       );
+
+      // Keep the more energetic overlapping hexagon visually in front
+      float score = energy * inHex;
+      if (score > bestEnergy * bestAlpha) {
+        bestAlpha = max(bestAlpha, inHex);
+        bestEnergy = mix(bestEnergy, energy, inHex);
+      } else {
+        bestAlpha = max(bestAlpha, inHex * 0.85);
+      }
+    }
+
+    void main() {
+      vec2 frag = vec2(gl_FragCoord.x, u_res.y - gl_FragCoord.y);
+
+      // Fine-grained pointy-top hexagonal lattice (16px flat-to-flat)
+      float s = 16.0 * u_dpr;
+      vec2 uv = frag / s;
+      vec4 hc = hexCoords(uv);
+      vec2 baseAxial = toAxial(hc.zw);
+      vec2 baseHexCenter = hc.zw * s;
+
+      vec4 phc = hexCoords(u_pointer / s);
+      vec2 pAxial = toAxial(phc.zw);
+
+      float speed = length(u_vel);
+      float velStrength = clamp(speed / (380.0 * u_dpr), 0.0, 1.0);
+      float baseRadius = 185.0 * u_dpr;
+      float pulseMax = baseRadius * (1.35 + 0.35 * velStrength);
+      float pulseDist = mod(u_time * 125.0 * u_dpr, pulseMax);
+      float aa = 1.2 / s;
+
+      // Evaluate current hex + all 6 axial neighbors so displaced tiles cross cell borders cleanly
+      float inHex = 0.0;
+      float energy = 0.0;
+      evalHexTile(uv, baseAxial, pAxial, s, aa, baseRadius, velStrength, speed, pulseMax, pulseDist, inHex, energy);
+      evalHexTile(uv, baseAxial + vec2( 1.0,  0.0), pAxial, s, aa, baseRadius, velStrength, speed, pulseMax, pulseDist, inHex, energy);
+      evalHexTile(uv, baseAxial + vec2(-1.0,  0.0), pAxial, s, aa, baseRadius, velStrength, speed, pulseMax, pulseDist, inHex, energy);
+      evalHexTile(uv, baseAxial + vec2( 0.0,  1.0), pAxial, s, aa, baseRadius, velStrength, speed, pulseMax, pulseDist, inHex, energy);
+      evalHexTile(uv, baseAxial + vec2( 0.0, -1.0), pAxial, s, aa, baseRadius, velStrength, speed, pulseMax, pulseDist, inHex, energy);
+      evalHexTile(uv, baseAxial + vec2( 1.0, -1.0), pAxial, s, aa, baseRadius, velStrength, speed, pulseMax, pulseDist, inHex, energy);
+      evalHexTile(uv, baseAxial + vec2(-1.0,  1.0), pAxial, s, aa, baseRadius, velStrength, speed, pulseMax, pulseDist, inHex, energy);
+
+      // Underlying stationary honeycomb wireframe
+      vec2 toBase = baseHexCenter - u_pointer;
+      float baseDist = length(toBase);
+      float baseProx = exp(-(baseDist * baseDist) / (baseRadius * baseRadius * 0.56));
+      float basePulseFade = 1.0 - smoothstep(baseRadius * 0.72, pulseMax, baseDist);
+      float baseRing = exp(-pow((baseDist - pulseDist) / (20.0 * u_dpr), 2.0)) * 0.42 * basePulseFade;
+      float edgeDist = 0.5 - hexDist(hc.xy);
+      float wire = (1.0 - smoothstep(0.0, aa * 1.3, edgeDist)) * (0.06 + baseProx * 0.24 + baseRing * 0.20 + energy * 0.14);
 
       // Dark mode: luminance-capped cobalt/cyan so light & accent text stays high-contrast
       vec3 darkBg = vec3(0.022, 0.036, 0.058);
@@ -171,7 +248,7 @@
   onMount(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
     const gl = canvas.getContext('webgl', {
-      alpha: false,
+      alpha: true,
       antialias: false,
       depth: false,
       stencil: false,
@@ -187,17 +264,76 @@
     let targetY = height * 0.36
     let pointerX = targetX
     let pointerY = targetY
+    let lastInputX = targetX
+    let lastInputY = targetY
+    let moveDirX = 1
+    let moveDirY = 0
     let velX = 0
     let velY = 0
     let active = 0.8
     let hasMoved = false
 
+    let clickX = targetX
+    let clickY = targetY
+    let clickDirX = -1
+    let clickDirY = 0
+    let clickStart = -1
+    let clickPower = 0.7
+    let recentMotion = 0.4
+
+    const updateMoveDir = (dx: number, dy: number, blend: number) => {
+      const len = Math.hypot(dx, dy)
+      if (len < 1.5) return
+      const nx = dx / len
+      const ny = dy / len
+      const bx = moveDirX * (1 - blend) + nx * blend
+      const by = moveDirY * (1 - blend) + ny * blend
+      const blen = Math.hypot(bx, by)
+      if (blen > 0.001) {
+        moveDirX = bx / blen
+        moveDirY = by / blen
+      } else {
+        moveDirX = nx
+        moveDirY = ny
+      }
+    }
+
     const onPointerMove = (event: PointerEvent | MouseEvent) => {
       if (!hasMoved && event.clientX <= 1 && event.clientY <= 1) return
+      const dx = event.clientX - lastInputX
+      const dy = event.clientY - lastInputY
+      if (hasMoved) {
+        updateMoveDir(dx, dy, 0.35)
+        recentMotion = Math.min(1, recentMotion * 0.7 + Math.hypot(dx, dy) / 55)
+      }
+      lastInputX = event.clientX
+      lastInputY = event.clientY
       hasMoved = true
       targetX = event.clientX
       targetY = event.clientY
       active = 1
+      if (reduced) triggerRender?.()
+    }
+
+    const onPointerDown = (event: PointerEvent) => {
+      const dx = event.clientX - lastInputX
+      const dy = event.clientY - lastInputY
+      const deltaLen = Math.hypot(dx, dy)
+      if (deltaLen > 2) {
+        updateMoveDir(dx, dy, 1)
+      }
+      lastInputX = event.clientX
+      lastInputY = event.clientY
+      hasMoved = true
+      targetX = event.clientX
+      targetY = event.clientY
+      active = 1
+      clickX = event.clientX
+      clickY = event.clientY
+      clickDirX = -moveDirX
+      clickDirY = -moveDirY
+      clickPower = Math.max(0.25, Math.min(1.25, Math.max(deltaLen / 220, recentMotion)))
+      clickStart = performance.now()
       if (reduced) triggerRender?.()
     }
 
@@ -207,6 +343,7 @@
 
     window.addEventListener('pointermove', onPointerMove, { passive: true })
     window.addEventListener('mousemove', onPointerMove, { passive: true })
+    window.addEventListener('pointerdown', onPointerDown, { passive: true })
     window.addEventListener('pointerleave', onPointerLeave, { passive: true })
 
     let raf = 0
@@ -245,6 +382,11 @@
           const uRes = gl.getUniformLocation(program, 'u_res')
           const uPointer = gl.getUniformLocation(program, 'u_pointer')
           const uVel = gl.getUniformLocation(program, 'u_vel')
+          const uOppDir = gl.getUniformLocation(program, 'u_oppDir')
+          const uClickPos = gl.getUniformLocation(program, 'u_clickPos')
+          const uClickDir = gl.getUniformLocation(program, 'u_clickDir')
+          const uClickAge = gl.getUniformLocation(program, 'u_clickAge')
+          const uClickPower = gl.getUniformLocation(program, 'u_clickPower')
           const uTime = gl.getUniformLocation(program, 'u_time')
           const uDark = gl.getUniformLocation(program, 'u_dark')
           const uActive = gl.getUniformLocation(program, 'u_active')
@@ -267,8 +409,13 @@
               const t = reduced ? 1.2 : (now - start) * 0.001
 
               if (!hasMoved && !reduced) {
-                targetX = width * (0.58 + 0.16 * Math.cos(t * 0.35))
-                targetY = height * (0.36 + 0.12 * Math.sin(t * 0.48))
+                const nextX = width * (0.58 + 0.16 * Math.cos(t * 0.35))
+                const nextY = height * (0.36 + 0.12 * Math.sin(t * 0.48))
+                updateMoveDir(nextX - targetX, nextY - targetY, 0.2)
+                targetX = nextX
+                targetY = nextY
+                lastInputX = nextX
+                lastInputY = nextY
               }
 
               const prevX = pointerX
@@ -277,10 +424,18 @@
               pointerY += (targetY - pointerY) * (reduced ? 1 : 0.12)
               velX = (pointerX - prevX) * 16
               velY = (pointerY - prevY) * 16
+              recentMotion *= 0.94
+
+              const clickAge = clickStart >= 0 && !reduced ? (now - clickStart) * 0.001 : -1
 
               gl.uniform2f(uRes, canvas.width, canvas.height)
               gl.uniform2f(uPointer, pointerX * dpr, pointerY * dpr)
               gl.uniform2f(uVel, velX * dpr, velY * dpr)
+              gl.uniform2f(uOppDir, -moveDirX, -moveDirY)
+              gl.uniform2f(uClickPos, clickX * dpr, clickY * dpr)
+              gl.uniform2f(uClickDir, clickDirX, clickDirY)
+              gl.uniform1f(uClickAge, clickAge)
+              gl.uniform1f(uClickPower, clickPower)
               gl.uniform1f(uTime, t)
               gl.uniform1f(uDark, darkFlag)
               gl.uniform1f(uActive, active)
@@ -305,6 +460,7 @@
             window.removeEventListener('resize', resize)
             window.removeEventListener('pointermove', onPointerMove)
             window.removeEventListener('mousemove', onPointerMove)
+            window.removeEventListener('pointerdown', onPointerDown)
             window.removeEventListener('pointerleave', onPointerLeave)
             document.removeEventListener('visibilitychange', onVisibility)
             gl.deleteBuffer(buffer)
@@ -321,6 +477,7 @@
       cancelAnimationFrame(raf)
       window.removeEventListener('pointermove', onPointerMove)
       window.removeEventListener('mousemove', onPointerMove)
+      window.removeEventListener('pointerdown', onPointerDown)
       window.removeEventListener('pointerleave', onPointerLeave)
       document.removeEventListener('visibilitychange', onVisibility)
     }

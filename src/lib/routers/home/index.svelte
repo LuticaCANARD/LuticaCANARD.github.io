@@ -1,21 +1,19 @@
 <script lang="ts">
+  import { pageHref } from '../../../routes'
   import type { Copy } from '../../../locale'
   import type { Language } from '../../../content'
-  import { experience, posts, recentProjects } from '../../../content'
+  import { experience, recentProjects } from '../../../content'
   import { technicalStack } from '../../../portfolio'
-  import PostList from '../../../components/PostList.svelte'
   import ProjectCards from '../../../components/ProjectCards.svelte'
 
   let {
     t,
     language,
     base,
-    hasPublishedPosts,
   }: {
     t: Copy
     language: Language
     base: string
-    hasPublishedPosts: boolean
   } = $props()
 </script>
 
@@ -28,17 +26,12 @@
     <h1>{t.greeting}</h1>
     <p class="intro">{t.intro}</p>
     <div class="hero-actions">
-      <a class="button primary" href="#/about">
+      <a class="button primary" href={pageHref('/about', language)}>
         {t.nav.about} <span class="btn-arrow" aria-hidden="true">↗</span>
       </a>
-      <a class="button secondary" href="#/projects">
+      <a class="button secondary" href={pageHref('/projects', language)}>
         {t.nav.projects} <span class="btn-arrow" aria-hidden="true">↗</span>
       </a>
-      {#if hasPublishedPosts}
-        <a class="button secondary" href="#/writing">
-          {t.nav.writing} <span class="btn-arrow" aria-hidden="true">↗</span>
-        </a>
-      {/if}
     </div>
   </div>
   <figure class="cover">
@@ -56,7 +49,7 @@
 <section class="home-section" aria-labelledby="home-overview">
   <div class="section-heading">
     <h2 id="home-overview">{t.experience}</h2>
-    <a href="#/about">
+    <a href={pageHref('/about', language)}>
       {t.viewPortfolio} <span aria-hidden="true">↗</span>
     </a>
   </div>
@@ -95,21 +88,9 @@
 <section class="home-section" aria-labelledby="featured-projects">
   <div class="section-heading">
     <h2 id="featured-projects">{t.featuredProjects}</h2>
-    <a href="#/projects">
+    <a href={pageHref('/projects', language)}>
       {t.allProjects} <span aria-hidden="true">↗</span>
     </a>
   </div>
   <ProjectCards projects={recentProjects.slice(0, 3)} heading="h3" {language} />
 </section>
-
-{#if hasPublishedPosts}
-  <section class="home-section" aria-labelledby="featured-posts">
-    <div class="section-heading">
-      <h2 id="featured-posts">{t.featuredPosts}</h2>
-      <a href="#/writing">
-        {t.allPosts} <span aria-hidden="true">↗</span>
-      </a>
-    </div>
-    <PostList posts={posts.slice(0, 3)} {language} />
-  </section>
-{/if}

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { pageHref } from '../../../../routes'
   import type { Copy } from '../../../../locale'
   import type { Language } from '../../../../content'
   import type { topics } from '../../../../content'
@@ -17,7 +18,7 @@
 </script>
 
 <div class="reading">
-  <a class="back-link" href="#/about">← {t.nav.about}</a>
+  <a class="back-link" href={pageHref('/about', language)}>← {t.nav.about}</a>
   <h1 class="page-title">{topic.label}</h1>
   <p class="page-lead">{topic.description[language]}</p>
   {#if topic.id === 'metabus'}

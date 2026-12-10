@@ -1,12 +1,8 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte'
-  import {
-    posts,
-    recentProjects,
-    topics,
-    type Category,
-    type Language,
-  } from './content'
+  import { onMount } from 'svelte'
+  import { recentProjects, topics, type Language } from './content'
+  import { languages, navigation, pageHref, siteOrigin } from './routes'
+  import { pageMetadata, socialImage } from './seo'
   import { copy } from './locale'
   import SiteHeader from './components/layout/SiteHeader.svelte'
   import SiteFooter from './components/layout/SiteFooter.svelte'
@@ -19,80 +15,34 @@
   import ContactPage from './lib/routers/contact/index.svelte'
   import Portfolio from './lib/routers/about/index.svelte'
 
+  let { path, language }: { path: string; language: Language } = $props()
+
   const base = import.meta.env.BASE_URL
-  const hasPublishedPosts = posts.length > 0
-  const nav = hasPublishedPosts
-    ? (['projects', 'writing', 'about', 'contact'] as const)
-    : (['projects', 'about', 'contact'] as const)
-  const markdownUrl = (folder: string, file: string) =>
-    base +
-    folder +
-    '/' +
-    file.split('/').map(encodeURIComponent).join('/') +
-    '.md'
-
-  function readRoute() {
-    try {
-      return decodeURIComponent(location.hash.slice(1))
-        .replace(/\/+$/, '')
-        .toLowerCase()
-    } catch {
-      return '/missing'
-    }
-  }
-
-  let path = $state(readRoute())
-  let english = $state(localStorage.getItem('lutica-language') === 'en')
-  let theme = $state(localStorage.getItem('lutica-theme'))
-  let systemDark = $state(matchMedia('(prefers-color-scheme: dark)').matches)
+  let theme = $state<string | null>(null)
+  let systemDark = $state(false)
   let dark = $derived(theme ? theme === 'dark' : systemDark)
-  let language: Language = $derived(english ? 'en' : 'ko')
   let t = $derived(copy[language])
-  let category = $state<Category | ''>('')
   let main: HTMLElement
-  let section = $derived(nav.find((item) => path.split('/')[1] === item))
+  let section = $derived(navigation.find((item) => path.split('/')[1] === item))
   let topic = $derived(topics.find((item) => path === '/about/' + item.id))
-  let project = $derived(
-    recentProjects.find((item) => path === '/projects/' + item.slug)
-  )
-  let post = $derived(
-    posts.find((item) => path === '/writing/' + item.slug.toLowerCase())
-  )
-  let title = $derived(
-    post?.title ??
-      project?.title ??
-      topic?.label ??
-      (section ? t.nav[section] : '')
-  )
+  let project = $derived(recentProjects.find((item) => path === '/projects/' + item.slug))
+  let meta = $derived(pageMetadata(path, language))
 
   onMount(() => {
     const preference = matchMedia('(prefers-color-scheme: dark)')
     const update = (event: MediaQueryListEvent) => {
       systemDark = event.matches
     }
+    theme = localStorage.getItem('lutica-theme')
     systemDark = preference.matches
     preference.addEventListener('change', update)
     return () => preference.removeEventListener('change', update)
   })
 
   $effect(() => {
-    document.documentElement.lang = english ? 'en' : 'ko'
+    document.documentElement.lang = language
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
   })
-
-  async function navigate() {
-    const next = readRoute()
-    if (next === path) return
-    path = next
-    await tick()
-    window.scrollTo(0, 0)
-    main.focus({ preventScroll: true })
-  }
-
-  function toggleLanguage() {
-    english = !english
-    localStorage.setItem('lutica-language', english ? 'en' : 'ko')
-  }
 
   function toggleTheme() {
     theme = dark ? 'light' : 'dark'
@@ -100,9 +50,29 @@
   }
 </script>
 
-<svelte:window onhashchange={navigate} />
 <svelte:head>
-  <title>{title ? title + ' / Lutica Lab' : 'Lutica Lab'}</title>
+  <title>{meta.title}</title>
+  {#if meta.indexable}
+    <meta name="description" content={meta.description} />
+    <link rel="canonical" href={meta.canonical} />
+    {#each languages as alternate (alternate)}
+      <link rel="alternate" hreflang={alternate} href={siteOrigin + pageHref(path, alternate)} />
+    {/each}
+    <link rel="alternate" hreflang="x-default" href={siteOrigin + pageHref(path, 'ko')} />
+    <meta property="og:type" content={path === '/about' ? 'profile' : 'website'} />
+    <meta property="og:site_name" content="Lutica Lab" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={meta.canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content={t.cover} />
+    <meta property="og:locale" content={language === 'ko' ? 'ko_KR' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+  {:else}
+    <meta name="robots" content="noindex" />
+  {/if}
 </svelte:head>
 
 <PixelField {dark} />
@@ -118,11 +88,11 @@
   {t.skip}
 </a>
 
-<SiteHeader {t} {base} {nav} {section} {path} {english} {dark} {toggleLanguage} {toggleTheme} />
+<SiteHeader {t} {base} nav={navigation} {section} {path} {language} {dark} {toggleTheme} />
 
 <main id="main" class="shell" tabindex="-1" bind:this={main}>
-  {#if !path}
-    <HomePage {t} {language} {base} {hasPublishedPosts} />
+  {#if path === '/'}
+    <HomePage {t} {language} {base} />
   {:else if path === '/projects'}
     <ProjectsPage {t} {language} />
   {:else if project}
@@ -134,8 +104,8 @@
   {:else if path === '/contact'}
     <ContactPage {t} />
   {:else}
-    <NotFound {t} />
+    <NotFound {t} {language} />
   {/if}
 </main>
 
-<SiteFooter />
+<SiteFooter {language} />
